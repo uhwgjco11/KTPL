@@ -621,11 +621,24 @@
     renderQuiz();
     renderHistory();
   </script>
+  <style id="theme-override">
+  :root {
+    --bg: #fdf2f8;
+    --card: #ffffff;
+    --primary: #db2777;
+    --text: #3f1d2e;
+    --muted: #9d5c78;
+    --ok-bg: #dcfce7;
+    --ok-bd: #16a34a;
+    --bad-bg: #ffe4e6;
+    --bad-bd: #e11d48;
+  }
+  .context-box { background: #fce7f3; border-left: 4px solid #db2777; }
+  label.opt:hover { background: #fdf2f8; }
+  .section-head { color: #9d174d; }
+  .filter-btn.active { background: #db2777; color: #fff; }
+  #submitBtn { background: #be185d; color: #fff; }
+  #clearHistoryBtn { background: #fce7f3; color: #9d174d; }
+</style>
 </body>
 </html>
-```[cite: 5]
-
-### Cách cập nhật nhanh lên repo `KTPL`
-1. Vào file `index.html` trong repo `KTPL` → bấm biểu tượng cây bút (**Edit this file**).
-2. Chọn tất cả (`Ctrl + A`) → dán đè code mới (`Ctrl + V`) → **Commit changes...** → **Commit changes**.
-3. Đợi ~1 phút cho Actions build xong rồi mở `[https://uhwgjco11.github.io/KTPL/](https://uhwgjco11.github.io/KTPL/)` bấm `Ctrl + F5`.
