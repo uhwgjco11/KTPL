@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Cương KT&PL 12 - HK1 (2026-2027)</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --ok-bg: #dcfce7;
+      --ok-bd: #16a34a;
+      --bad-bg: #fee2e2;
+      --bad-bd: #dc2626;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 14px 56px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    h1 { font-size: 22px; margin-bottom: 4px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .context-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 16px 0 10px;
+      font-size: 14px;
+    }
+    .q-title { font-weight: 700; margin-bottom: 10px; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #374151;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    label.opt {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 3px 0;
+    }
+    label.opt:hover { background: #f3f4f6; }
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      margin: 5px 0;
+      border: 1px solid #e5e7eb;
+      flex-wrap: wrap;
+    }
+    .tf-text { flex: 1 1 540px; }
+    .tf-choices { display: flex; gap: 12px; white-space: nowrap; }
+    .correct { background: var(--ok-bg) !important; border-color: var(--ok-bd) !important; }
+    .wrong { background: var(--bad-bg) !important; border-color: var(--bad-bd) !important; }
+    .explain {
+      margin-top: 4px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #374151;
+      background: #f9fafb;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: none;
+    }
+    .explain.show { display: block; }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+    .sticky-bar {
+      position: sticky;
+      bottom: 0;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(6px);
+      border-top: 1px solid #e5e7eb;
+      padding: 12px 16px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #submitBtn { background: var(--primary); color: #fff; }
+    #resetBtn { background: #e5e7eb; color: #111827; }
+    #clearHistoryBtn { background: #fee2e2; color: #b91c1c; font-size: 13px; padding: 6px 12px; }
+    #summaryBox { font-size: 15px; font-weight: 700; }
+    #statusText { font-size: 13px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: left; }
+    .section-head { margin: 24px 0 10px; font-size: 18px; color: #1e3a8a; }
+    .filter-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .filter-btn { background: #e5e7eb; color: #111827; font-size: 13px; padding: 7px 12px; }
+    .filter-btn.active { background: #1e3a8a; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>Đề Cương Kiểm Tra HK1 (2026–2027) — KT&PL 12</h1>
+  <div class="sub">THPT Tạ Quang Bửu • 126 câu trắc nghiệm nhiều phương án + 18 câu Đúng/Sai</div>
+
+  <div class="card">
+    <label for="studentName" style="font-weight:700; display:block; margin-bottom:6px;">Họ và tên (bắt buộc để lưu kết quả online):</label>
+    <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn A - 12A6" />
+  </div>
+
+  <div class="filter-row">
+    <button type="button" class="filter-btn active" data-filter="all">Tất cả (144 câu)</button>
+    <button type="button" class="filter-btn" data-filter="mcq">Phần 1: Trắc nghiệm (126 câu)</button>
+    <button type="button" class="filter-btn" data-filter="tf">Phần 2: Đúng/Sai (18 câu)</button>
+  </div>
+
+  <form id="quizForm"></form>
+
+  <div class="card" style="margin-top:20px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0;">Lịch sử làm bài (máy này)</h3>
+      <button type="button" id="clearHistoryBtn">Xóa lịch sử</button>
+    </div>
+    <div id="historyBox"></div>
+  </div>
+
+  <div class="sticky-bar">
+    <button type="button" id="submitBtn">Nộp bài & chấm điểm</button>
+    <button type="button" id="resetBtn">Làm lại</button>
+    <span id="summaryBox"></span>
+    <span id="statusText"></span>
+  </div>
+
+  <script>
+    const SHEET_URL = "";
+    const STORAGE_KEY = "ktpl12_hk1_history_v1";
+
+    const MCQ_CONTEXTS = {
+      12: "Đọc thông tin sau và trả lời các câu hỏi bên dưới: Tại một xã vùng cao thuộc tỉnh M, nền kinh tế địa phương ghi nhận xu hướng chuyển biến tích cực khi tốc độ tăng trưởng sản phẩm thực tế đạt mức cao, phản ánh sự gia tăng định lượng của sức sản xuất trong lãnh thổ. Ban quản lý địa phương phối hợp cùng đại diện các doanh nghiệp nông nghiệp triển khai đề án khảo sát đời sống. Kết quả báo cáo cho thấy, tỷ trọng đóng góp của khu vực công nghiệp chế biến nông sản tăng mạnh, khu vực nông nghiệp giảm tỷ trọng nhưng giá trị sản lượng thực tế vẫn tăng ổn định nhờ ứng dụng công nghệ tưới khép kín giúp hạn chế tác động tiêu cực đến tài nguyên đất. Nhờ kinh tế đi lên, chỉ số phát triển con người được cải thiện rõ rệt, đặc biệt là chỉ số giáo dục phổ cập tăng cao. Tuy nhiên, sự phân hóa giàu nghèo giữa các hộ dân tham gia liên kết kinh tế và các hộ thuần nông có xu hướng nới rộng, thể hiện qua việc chỉ số hệ số Gini tại xã vùng cao này tăng nhẹ.",
+      15: "Đọc thông tin sau và trả lời các câu hỏi bên dưới 15,16,17: Tại một tỉnh phía Nam, chuỗi sản xuất nông sản hữu cơ liên kết từ khâu trồng trọt đến phân phối ra thị trường đang đóng góp tích cực vào sự thịnh vượng vĩ mô. Cô An là chủ trang trại trồng khoai tây, bán toàn bộ sản phẩm cho nhà máy chế biến của anh Minh với giá trị sản xuất 600 triệu đồng, chi phí trung gian cô bỏ ra cho hạt giống và phân bón hữu cơ sạch là 380 triệu đồng. Anh Minh tiến hành chế biến số khoai tây trên thành snack thành phẩm và bán cho công ty phân phối của chị Hạnh với giá trị sản xuất đạt 1.200 triệu đồng, chi phí trung gian phát sinh tại nhà máy của anh Minh (không tính tiền mua khoai của cô An) là 700 triệu đồng. Chị Hạnh đóng gói, dán nhãn mác thương hiệu và đưa toàn bộ sản phẩm ra thị trường tiêu dùng cuối cùng với tổng giá trị sản xuất ghi nhận đạt 1.800 triệu đồng, chi phí trung gian phát sinh tại khâu phân phối của chị (không tính tiền mua hàng từ anh Minh) là 900 triệu đồng.",
+      63: "Đọc thông tin và trả lời các câu hỏi bên dưới: Trong năm 2023 toàn tỉnh M đã giải quyết việc làm mới cho hơn 8.000 lao động, trong 5 năm đã tạo việc làm cho 41.394 lao động, đạt 103% so với kế hoạch. Tỉ lệ thất nghiệp ở khu vực thành thị giảm từ 5,2% năm xuống còn 4,54%. Tỉ lệ sử dụng thời gian lao động ở khu vực nông thôn tăng dần, đạt 75% tăng lên 85%. Chương trình mục tiêu giảm nghèo của tỉnh triển khai có hiệu quả các chính sách, chương trình hỗ trợ người nghèo, hộ nghèo, vùng nghèo. Đa số hộ nghèo được nâng cao nhận thức, cố gắng tìm tòi học tập kinh nghiệm trong sản xuất, tự tạo việc làm để vươn lên thoát nghèo, cải thiện điều kiện sống và sinh hoạt. Kết quả giảm nghèo của toàn tỉnh trong 5 năm đã vượt mục tiêu đề ra, giảm từ 38.085 hộ nghèo, chiếm tỉ lệ 28,4% xuống còn 18.048 hộ nghèo.",
+      66: "Đọc thông tin và trả lời các câu hỏi bên dưới: Hệ thống bảo hiểm xã hội được quan tâm phát triển với nội dung và hình thức ngày càng phong phú, nhằm chia sẻ rủi ro và trợ giúp thiết thực cho những người tham gia. Số người tham gia bảo hiểm bắt buộc tăng nhanh, từ 4,8 triệu (năm 2001) lên 9,7 triệu (năm 2011). Sau gần 3 năm triển khai bảo hiểm xã hội tự nguyện, đến năm 2010 có khoảng 96,6 nghìn người tham gia. Năm 2011 có khoảng 7,6 triệu người tham gia bảo hiểm thất nghiệp. Bảo hiểm y tế tăng nhanh từ 13,4% dân số (năm 2000) lên khoảng 62% (năm 2010). Đặc biệt, đã thực hiện chính sách bảo hiểm y tế miễn phí cho trẻ em dưới 6 tuổi, một số đối tượng chính sách, người nghèo và hỗ trợ bảo hiểm y tế cho các hộ cận nghèo, v.v..Bên cạnh đó việc hỗ trợ các đối tượng yếu thế được thực hiện rộng hơn cả về quy mô và đối tượng thụ hưởng với mức trợ giúp ngày càng tăng. Kinh phí trợ giúp thường xuyên từ ngân sách nhà nước và số người được thụ hưởng tăng nhanh, từ 113 tỉ đồng cho hơn 180 nghìn người (năm 2001) tăng lên 4.500 tỉ đồng cho hơn 1,6 triệu người (năm 2010). Hằng năm Nhà nước còn trợ cấp đột xuất hàng nghìn tỉ đồng và hàng chục nghìn tấn lương thực, thuốc men, chủ yếu để trợ giúp khắc phục thiên tai.",
+      69: "Đọc thông tin và trả lời các câu hỏi bên dưới 69,70,71: Theo thống kê, hiện nước ta có khoảng hơn 20% dân số là những đối tượng yếu thế trong xã hội, trong đó khoảng trên 12 triệu người cao tuổi, gần 7 triệu người khuyết tật, người có vấn đề sức khỏe tâm thần, 2 triệu trẻ em có hoàn cảnh đặc biệt, khoảng 2 triệu lượt hộ gia đình cần được trợ giúp đột xuất hàng năm, 234.000 người nhiễm HIV được phát hiện, khoảng 30.000 nạn nhân bị bạo lực, bạo hành trong gia đình. Ngoài ra, còn các đối tượng là phụ nữ, trẻ em bị ngược đãi, bị mua bán, bị xâm hại, hoặc lang thang kiếm sống trên đường phố cần được sự trợ giúp của Nhà nước và xã hội.",
+      92: "Đọc thông tin và trả lời các câu hỏi bên dưới: Sau khi tốt nghiệp đại học ngành công nghệ sinh học, với lợi thế là nhà gần các trường đại học, lại có diện tích đất lớn, chị D quyết định lập nghiệp bằng con đường kinh doanh sản phẩm cây cảnh mi ni với mong muốn sau hai năm sẽ thành lập một doanh nghiệp phân phối các sản phẩm này. Xác định, đây là lĩnh vực kinh doanh không đòi hỏi vốn lớn, trong khi thị trường là các bạn sinh viên có nhu cầu khá cao về loại sản phẩm này, lại không đòi hỏi phải thuê nhiều lao động. Khi bắt tay vào thực hiện công việc kinh doanh, chị đã tìm các nguồn hàng ở nhiều nơi có truyền thống kinh doanh cây cảnh để nhập về khá, ngoài việc thuê một cửa hàng gần trường đại học để bán và giới thiệu sản phẩm, chị D còn ứng dụng các nền tảng mạng xã hội để đăng và quảng bá sản phẩm. Do thời gian đầu chưa có nhiều kinh nghiệm, nên sản phẩm chị cung cấp nhiều cây gặp sâu bệnh chết, đối tượng khách hàng chưa thực sự nhiều, vốn bỏ ra tuy được bảo toàn nhưng lợi nhuận không cao. Từ thực tế kinh doanh, chị quyết định mở rộng sản xuất và lên kế hoạch đầu tư thêm nhiều cửa hàng mới cũng như phát triển kênh truyền thống nhằm mở rộng thị trường.",
+      95: "Đọc thông tin và trả lời các câu hỏi bên dưới: Với mong muốn xây dựng thành công chuỗi cửa hành phân phối thực phẩm sạch trên địa bàn huyện X. Sau khi tham khảo một số mô hình cũng như kiến thức cơ bản về lĩnh vực kinh doanh này. Anh H đã lên kế hoạch chi tiết để thực hiện ý tưởng kinh doanh của mình. Qua tìm hiểu thực tế anh nhận thấy, đây là sản phẩm đang có nhu cầu lớn, nếu chất lượng đảm bảo thì hoàn toàn có thể chiếm lĩnh được lòng tin của người tiêu dùng. Đặc biệt, qua tư vấn của bạn bè, anh H đã dự liệu được những rủi ro, khó khăn tiềm ẩn để có giải pháp khắc phục. Trên cơ sở tìm hiểu và đánh giá này, anh H đã lên kế hoạch chi tiết việc bán hàng, tiếp thị, quảng cáo để quảng bá giới thiệu sản phẩn đến khách hàng. Sự cam kết của anh đối với việc cung cấp sản phẩm chất lượng cao và an toàn đã thu hút được người tiêu dùng. Chính các yếu tố này đã giúp anh H xây dựng thành công thương hiệu của mình trên địa bàn huyện X, anh dự định sẽ tiếp tục mở rộng các cửa hàng để hình thành chuỗi cửa hàng chất lượng cao.",
+      98: "Đọc thông tin và trả lời các câu hỏi bên dưới 98,99,100: Với niềm yêu thích tìm hiểu và khám phá ngành công nghiệp ô tô, ngay từ khi còn là sinh viên, ông M đã ấp ủ ý tưởng về việc lắp ráp và kinh doanh ôtô với mục tiêu sẽ đưa ra thị trường những chiếc ô tô mang thương hiệu Việt Nam. Khởi nghiệp từ một sinh viên tốt nghiệp đại học ngành chế tạo ô tô, ban đầu ông M làm việc cho một nhà máy sửa chữa ô tô. Sau 5 năm làm quen với công việc, chịu khó học hỏi, ông quyết định thành lập cơ sở sửa chữa ô tô, xe máy, sau này phát triển thành công ty chuyên lắp ráp và kinh doanh ô tô bởi ông nhận thấy thị trường ô tô ở Việt Nam chưa có thương hiệu trong nước trong khi nhu cầu của người dân rất cao, nhà nước có nhiều chính sách ưu đãi để phát triển. Để công ty hoạt động có hiệu quả, ông luôn chủ động, sáng tạo, nắm bắt cơ hội, vạch ra chiến lược kinh doanh; tự trang bị cho mình những kiến thức, kĩ năng quản trị doanh nghiệp, xây dựng hệ thống quản lí nội bộ công ty chuyên nghiệp, tạo dựng được mối quan hệ rộng rãi với các đối tác, khách hàng và xây dựng được văn hoá công ty. Nhờ kiến thức và niềm đam mê chỉ sau 10 năm thương hiệu tô tô do ông M xây dựng đã dần hình thành và từng bước có chỗ đứng trên thị trường Việt Nam",
+      121: "Đọc thông tin và trả lời các câu hỏi bên dưới: Là một doanh nghiệp nhỏ ngành dệt may ở một xã thuần nông, doanh nghiệp V đã cung ứng cho thị trường nhiều sản phẩm có chất lượng cao, thân thiện với môi trường. Công ty đã thu hút được những lao động là thanh niên trong xã, đào tạo họ trở thành những người thợ lành nghề, có việc làm và thu nhập ổn định. Hằng năm, doanh nghiệp còn hỗ trợ kinh phí cho học sinh có hoàn cảnh đặc biệt khó khăn trong xã được đi học đại học, tham gia nhiều hoạt động cộng đồng trong xã. Bên cạnh đó công ty rất quan tâm đến đời sống người lao động, ngoài việc thực hiện tốt các chế độ theo quy định, công ty còn chủ động tìm các nguồn kinh phí hợp pháp để hỗ trợ người lao động gặp khó khăn ổn định cuộc sống. Nhờ vậy, uy tín của doanh nghiệp đối với khách hàng, người lao động và xã hội ngày càng tăng, công việc kinh doanh ngày càng phát triển. Năm qua doanh nghiệp được cơ quan thuế tặng bằng khen vì thành tích thực hiện tốt nghĩa vụ nộp thuế trên địa bàn.",
+      124: "Đọc thông tin và trả lời các câu hỏi bên dưới: Là doanh nghiệp chuyên kinh doanh các mặt hàng thực phẩm, Công ty A đặc biệt lưu ý đến việc kiểm soát chất lượng đầu vào, luôn chọn những nhà cung cấp tuân thủ đúng các quy định của Nhà nước về hồ sơ pháp lí; ưu tiên chọn nhà cung cấp có chứng nhận VietGAP, chuỗi thực phẩm an toàn, chứng nhận hữu cơ, hàng Việt Nam chất lượng cao,... Ngoài ra, công ty còn định kì khảo sát, đánh giá trực tiếp điều kiện cơ sở vật chất, trang thiết bị nhà xưởng cũng như rà soát quá trình tiếp nhận, phân loại, sơ chế, sản xuất, đóng gói của nhà cung cấp. Vì vậy, sản phẩm của công ty ngày càng được nhiều khách hàng tin tưởng, ưa chuộng, doanh thu ngày càng tăng."
+    };
+
+    const MCQ_QUESTIONS = [
+      { n: 1, q: "Chỉ tiêu nào phản ánh tổng thu nhập mà công dân của quốc gia kiếm được, bao gồm cả thu nhập trong nước và thu nhập từ nước ngoài?", opts: ["Tổng sản phẩm quốc nội.", "Tổng thu nhập quốc dân.", "Tổng chi tiêu chính phủ.", "Chỉ số giá tiêu dùng."], ans: 1 },
+      { n: 2, q: "Tăng trưởng kinh tế phản ánh sự thay đổi về khía cạnh nào sau đây của nền kinh tế?", opts: ["Mặt lượng (biểu hiện định lượng).", "Mặt chất (biểu hiện định tính).", "Cơ cấu cấu trúc xã hội.", "Chất lượng môi trường sinh thái."], ans: 0 },
+      { n: 3, q: "Phát triển kinh tế là quá trình tăng tiến toàn diện của nền kinh tế, bao gồm tăng trưởng kinh tế ổn định, tiến bộ xã hội và yếu tố nào sau đây?", opts: ["Chuyển dịch cơ cấu kinh tế hợp lý.", "Ổn định tuyệt đối tỷ giá hối đoái.", "Đóng cửa toàn bộ nền kinh tế nội địa.", "Gia tăng hệ số bất bình đẳng thu nhập."], ans: 0 },
+      { n: 4, q: "Thước đo tiêu chuẩn để đánh giá khoảng cách giàu nghèo hoặc mức độ bất bình đẳng trong phân phối thu nhập giữa các tầng lớp dân cư là", opts: ["chỉ số phát triển con người.", "tổng thu nhập quốc dân.", "hệ số Gini.", "tốc độ lạm phát hàng năm."], ans: 2 },
+      { n: 5, q: "Khi đánh giá về mối quan hệ giữa tăng trưởng kinh tế và phát triển kinh tế, nhận định nào sau đây là đúng?", opts: ["Tăng trưởng kinh tế là điều kiện cần của phát triển kinh tế.", "Tăng trưởng kinh tế luôn độc lập với phát triển kinh tế.", "Phát triển kinh tế chỉ bao gồm việc tăng thu nhập thuần túy.", "Cứ có tăng trưởng kinh tế thì mặc định có tiến bộ xã hội."], ans: 0 },
+      { n: 6, q: "Điểm khác biệt mấu chốt giữa tổng sản phẩm quốc nội (GDP) và tổng thu nhập quốc dân (GNI) nằm ở căn cứ tính toán nào sau đây?", opts: ["GDP dựa trên chi tiêu thực tế, còn GNI dựa trên giá trị sản xuất thô.", "GDP chỉ tính cho người nước ngoài, còn GNI chỉ tính cho người trong nước.", "GDP dựa trên lãnh thổ địa lý, còn GNI dựa trên quốc tịch công dân.", "GDP phản ánh hoạt động đối ngoại, còn GNI phản ánh hoạt động đối nội."], ans: 2 },
+      { n: 7, q: "Phương pháp tính GDP nào sau đây giúp cơ quan thống kê biết được thu nhập mà nền kinh tế tạo ra thông qua tiền lương, lợi nhuận, thuế và khấu hao?", opts: ["Phương pháp sản xuất.", "Phương pháp thu nhập.", "Phương pháp chi tiêu.", "Phương pháp giá trị gia tăng."], ans: 1 },
+      { n: 8, q: "Khi tính GDP theo phương pháp chi tiêu, xuất khẩu ròng được xác định bằng hiệu số giữa hai yếu tố nào sau đây?", opts: ["Xuất khẩu và Nhập khẩu.", "Thu nhập trong nước và Thu nhập nước ngoài.", "Tiền lương và Lợi nhuận doanh nghiệp.", "Chi tiêu chính phủ và Tiêu dùng hộ gia đình."], ans: 0 },
+      { n: 9, q: "Sự dịch chuyển cơ cấu kinh tế theo hướng hiện đại phản ánh xu hướng biến động nào sau đây?", opts: ["Tỷ trọng nông nghiệp tăng, công nghiệp và dịch vụ giảm.", "Tỷ trọng công nghiệp và dịch vụ tăng, nông nghiệp giảm.", "Tỷ trọng của tất cả các ngành kinh tế đều đồng loạt tăng mạnh.", "Tỷ trọng ngành nông nghiệp chiếm vị trí tuyệt đối trong nền kinh tế."], ans: 1 },
+      { n: 10, q: "Mối quan hệ giữa tăng trưởng kinh tế và phát triển bền vững được thể hiện qua nhận định nào sau đây?", opts: ["Tăng trưởng và phát triển bền vững tác động qua lại, hỗ trợ lẫn nhau.", "Tăng trưởng kinh tế luôn triệt tiêu mục tiêu phát triển bền vững.", "Phát triển bền vững hoàn toàn độc lập với nguồn lực từ tăng trưởng.", "Muốn phát triển bền vững thì tốc độ tăng trưởng bắt buộc phải bằng không."], ans: 0 },
+      { n: 11, q: "Giới hạn lớn nhất của chỉ tiêu GDP khi đánh giá thu nhập thực tế của công dân một quốc gia là không phản ánh được", opts: ["sức sản xuất diễn ra ngay trên lãnh thổ quốc gia.", "phần thu nhập từ nước ngoài của công dân gửi về.", "tổng giá trị hàng hóa cuối cùng do người nước ngoài tạo ra.", "chi tiêu mua sắm dịch vụ công cộng của chính phủ."], ans: 1 },
+      { n: 12, q: "Việc tỷ trọng khu vực công nghiệp chế biến nông sản tăng mạnh và khu vực nông nghiệp giảm tỷ trọng tại địa phương là biểu hiện của chỉ tiêu nào sau đây?", opts: ["Khủng hoảng kinh tế chu kỳ.", "Tăng trưởng kinh tế đơn thuần.", "Chuyển dịch cơ cấu kinh tế.", "Đóng cửa nền kinh tế nội địa."], ans: 2 },
+      { n: 13, q: "Sự cải thiện rõ rệt về đời sống con người thông qua việc nâng cao chỉ số giáo dục phổ cập tại xã vùng cao này phản ánh khía cạnh nào của phát triển kinh tế?", opts: ["Sự thay đổi về lượng của GDP.", "Tiến bộ xã hội (thay đổi về chất).", "Sự sụt giảm quy mô sản xuất trong nước.", "Việc giảm thu nhập ròng từ nước ngoài."], ans: 1 },
+      { n: 14, q: "Sự gia tăng nhẹ của chỉ số hệ số Gini giữa các nhóm hộ dân tại địa phương cảnh báo nguy cơ nào sau đây cần được ưu tiên xử lý trong chính sách vĩ mô?", opts: ["Sự bất bình đẳng trong phân phối thu nhập nới rộng.", "Tốc độ tăng trưởng sản phẩm thực tế bị chững lại.", "Việc ứng dụng công nghệ tưới khép kín gây hại đất.", "Việc giảm tỷ trọng khu vực công nghiệp chế biến."], ans: 0 },
+      { n: 15, q: "Dựa vào thông tin trên, giá trị tăng thêm (VA) thực tế tạo ra tại công đoạn trồng trọt của trang trại cô An đạt mức bao nhiêu?", opts: ["600 triệu đồng.", "380 triệu đồng.", "220 triệu đồng.", "980 triệu đồng."], ans: 2 },
+      { n: 16, q: "Theo phương pháp tính sản xuất (giá trị gia tăng), tổng đóng góp vào chỉ tiêu GDP của địa phương từ toàn bộ chuỗi sản xuất liên kết này bằng bao nhiêu?", opts: ["1.800 triệu đồng.", "1.620 triệu đồng.", "1.500 triệu đồng.", "3.600 triệu đồng."], ans: 0 },
+      { n: 17, q: "Hoạt động của cô An, anh Minh và chị Hạnh trong chuỗi liên kết kinh tế trên đã trực tiếp thể hiện vai trò nào của tăng trưởng và phát triển kinh tế đối với đời sống?", opts: ["Triệt tiêu hoàn toàn sự cạnh tranh lành mạnh trên thị trường.", "Ép buộc các doanh nghiệp nước ngoài phải tuyên bố phá sản.", "Giảm tối đa chi tiêu mua sắm dịch vụ công cộng của chính quyền.", "Tạo công ăn việc làm và nâng cao thu nhập cho các chủ thể."], ans: 3 },
+      { n: 18, q: "Theo quy định của pháp luật, quá trình một quốc gia gắn kết nền kinh tế của mình với nền kinh tế của các quốc gia khác trong khu vực và trên thế giới được gọi là", opts: ["hội nhập kinh tế quốc tế.", "biệt lập hóa nền sản xuất.", "bảo hộ thương mại nội địa.", "đóng cửa thị trường nội tỉnh."], ans: 0 },
+      { n: 19, q: "Hội nhập kinh tế quốc tế tạo cơ hội cho các doanh nghiệp gia tăng sản xuất, tăng doanh thu và lợi nhuận trước hết thông qua lợi ích nào sau đây?", opts: ["Mở rộng thị trường.", "Cắt giảm lực lượng lao động.", "Đóng cửa giao thương vĩ mô.", "Tăng thuế suất nội khối."], ans: 0 },
+      { n: 20, q: "Quá trình hội nhập kinh tế quốc tế đóng vai trò là con đường quan trọng giúp các quốc gia vươn lên thực hiện đồng thời các mục tiêu nào sau đây?", opts: ["Thúc đẩy tăng trưởng và phát triển kinh tế.", "Triệt tiêu toàn bộ năng lực sản xuất nội địa.", "Gia tăng tối đa tỷ lệ lạm phát phi mã vĩ mô.", "Đóng cửa hoàn toàn các hoạt động thương mại."], ans: 0 },
+      { n: 21, q: "Sự phát triển của các ngành sản xuất, dịch vụ liên quan đến xuất khẩu và đầu tư nước ngoài trong tiến trình hội nhập mang lại lợi ích trực tiếp nào sau đây cho xã hội?", opts: ["Triệt tiêu toàn bộ thị trường lao động.", "Tạo cơ hội việc làm và nâng cao thu nhập.", "Làm giảm mức thù lao của người lao động.", "Xóa bỏ hoàn toàn hệ thống an sinh xã hội."], ans: 1 },
+      { n: 22, q: "Hội nhập kinh tế quốc tế giúp các quốc gia, đặc biệt là các nước đang phát triển tiếp cận được nguồn lực quan trọng nào sau đây từ bên ngoài?", opts: ["Các quy định bảo hộ mậu dịch khép kín.", "Khoa học – công nghệ tiên tiến và kinh nghiệm quản lý hiện đại.", "Nguồn lao động phổ thông chưa qua đào tạo nghề.", "Hệ thống các chính sách tài khóa riêng biệt độc quyền."], ans: 1 },
+      { n: 23, q: "Hình thức hợp tác kinh tế diễn ra trực tiếp giữa hai thực thể kinh tế cụ thể (hai quốc gia hoặc một quốc gia với một khối kinh tế) được gọi là", opts: ["hội nhập khu vực.", "hội nhập song phương.", "hội nhập toàn cầu.", "hội nhập đa phương."], ans: 1 },
+      { n: 24, q: "Hình thức hội nhập khi nhiều quốc gia có vị trí địa lý gần nhau hoặc có lợi ích kinh tế tương đồng cùng tham gia vào một tổ chức hay thỏa thuận kinh tế chung được gọi là", opts: ["hội nhập song phương.", "hội nhập toàn cầu.", "hội nhập định chế.", "hội nhập khu vực."], ans: 3 },
+      { n: 25, q: "Hình thức hội nhập sâu rộng nhất, kết nối nền kinh tế quốc gia với hệ thống kinh tế thế giới thông qua những quy tắc và định chế chung toàn cầu được gọi là", opts: ["hội nhập song phương.", "hội nhập khu vực.", "hội nhập toàn cầu.", "hội nhập biên giới."], ans: 2 },
+      { n: 26, q: "Xét về mức độ liên kết kinh tế từ thấp đến cao, hình thức hội nhập nào sau đây là mức độ sơ khai nhất, trong đó các nước chỉ thỏa thuận giảm một phần thuế quan đối với một số mặt hàng?", opts: ["Ưu đãi thương mại.", "Khu vực thương mại tự do.", "Liên minh thuế quan.", "Liên minh kinh tế."], ans: 0 },
+      { n: 27, q: "Cấp độ liên kết kinh tế mà tại đó các nước thành viên đồng ý xóa bỏ hoặc giảm mạnh thuế quan nội khối nhưng vẫn duy trì chính sách thuế quan riêng với các nước ngoài khối được gọi là", opts: ["Ưu đãi thương mại.", "Khu vực thương mại tự do.", "Liên minh thuế quan.", "Thị trường chung."], ans: 1 },
+      { n: 28, q: "Cấp độ liên kết kinh tế khi các nước không chỉ tự do hóa thương mại nội khối mà còn thống nhất một mức thuế chung đối với các quốc gia ngoài khối được gọi là", opts: ["Khu vực thương mại tự do.", "Thị trường chung.", "Liên minh thuế quan.", "Liên minh kinh tế."], ans: 2 },
+      { n: 29, q: "Mức độ hội nhập sâu rộng mà tại đó các quốc gia thành viên cho phép tự do di chuyển của hàng hóa, dịch vụ, vốn và lao động giữa các nước trong khối được gọi là", opts: ["Ưu đãi thương mại.", "Khu vực thương mại tự do.", "Liên minh thuế quan.", "Thị trường chung."], ans: 3 },
+      { n: 30, q: "Hình thức hoạt động hội nhập bao gồm việc các doanh nghiệp hoặc cá nhân của một quốc gia tiến hành đầu tư vốn, công nghệ, kinh nghiệm vào quốc gia khác được gọi là", opts: ["thương mại quốc tế.", "đầu tư quốc tế.", "dịch vụ thu ngoại tệ.", "cứu trợ nhân đạo."], ans: 1 },
+      { n: 31, q: "Hoạt động đầu tư quốc tế thể hiện qua việc nhà đầu tư nước ngoài thực hiện xây dựng nhà máy, thiết lập cơ sở sản xuất, liên doanh và trực tiếp quản lý được gọi là", opts: ["đầu tư gián tiếp nước ngoài.", "thương mại hàng hóa xuyên biên giới.", "dịch vụ kiều hối quốc tế.", "đầu tư trực tiếp nước ngoài."], ans: 3 },
+      { n: 32, q: "Hoạt động đầu tư quốc tế thể hiện qua việc các chủ thể nước ngoài tiến hành mua cổ phiếu, trái phiếu ở nước khác nhằm thu lợi nhuận được gọi là", opts: ["đầu tư trực tiếp nước ngoài.", "đầu tư gián tiếp nước ngoài.", "xuất khẩu lao động có thời hạn.", "phát triển cơ sở hạ tầng công cộng."], ans: 1 },
+      { n: 33, q: "Theo quy định của pháp luật, loại hình bảo hiểm do Nhà nước tổ chức nhằm bảo đảm thay thế hoặc bù đắp một phần thu nhập của người lao động khi họ bị giảm hoặc mất thu nhập do hết tuổi lao động được gọi là", opts: ["bảo hiểm thương mại sinh lời.", "bảo hiểm xã hội.", "bảo hiểm tài sản tự nguyện.", "bảo hiểm trách nhiệm dân sự."], ans: 1 },
+      { n: 34, q: "Trong các chế độ của bảo hiểm xã hội bắt buộc hiện nay, chế độ nào sau đây trực tiếp cung cấp khoản trợ cấp định kỳ giúp người lao động ổn định cuộc sống lâu dài khi về già?", opts: ["Chế độ tử tuất.", "Chế độ thai sản.", "Chế độ hưu trí.", "Chế độ ốm đau."], ans: 2 },
+      { n: 35, q: "Theo quy định của pháp luật, người lao động tự do không thuộc diện bắt buộc tham gia nhưng có nhu cầu đóng phí để hưởng lương hưu sẽ tham gia loại hình bảo hiểm nào sau đây?", opts: ["Bảo hiểm xã hội tự nguyện.", "Bảo hiểm thất nghiệp bắt buộc.", "Bảo hiểm thương mại phi nhân thọ.", "Bảo hiểm trách nhiệm dân sự chủ xe."], ans: 0 },
+      { n: 36, q: "Theo quy định của pháp luật, hình thức bảo hiểm bắt buộc do Nhà nước tổ chức thực hiện nhằm bảo vệ sức khỏe cho người tham gia, giúp họ giảm bớt chi phí khi phải khám bệnh, chữa bệnh được gọi là", opts: ["bảo hiểm y tế.", "bảo hiểm nhân thọ trọn đời.", "bảo hiểm tai nạn thương mại.", "bảo hiểm sức khỏe phi nhân thọ."], ans: 0 },
+      { n: 37, q: "Theo quy định của Luật Bảo hiểm y tế, nhóm đối tượng nào sau đây được phân loại chính xác vào nhóm do ngân sách nhà nước đóng hoàn toàn tiền thẻ bảo hiểm?", opts: ["Người hưởng lương hưu và trợ cấp mất sức lao động.", "Học sinh, sinh viên các trường đại học công lập.", "Người lao động làm việc theo hợp đồng 1 năm.", "Trẻ em dưới 6 tuổi, người có công, người nghèo."], ans: 3 },
+      { n: 38, q: "Theo quy định của pháp luật, loại hình bảo hiểm bắt buộc nhằm bù đắp một phần thu nhập của người lao động khi bị mất việc làm trên cơ sở đóng vào quỹ chung được gọi là", opts: ["bảo hiểm thất nghiệp.", "bảo hiểm nhân thọ.", "bảo hiểm tài sản.", "bảo hiểm trách nhiệm."], ans: 0 },
+      { n: 39, q: "Để được hưởng trợ cấp thất nghiệp theo quy định của pháp luật, người lao động phải đáp ứng điều kiện nào sau đây về thời gian đóng bảo hiểm thất nghiệp?", opts: ["Đã đóng liên tục từ đủ 36 tháng trở lên tại một doanh nghiệp tỉnh.", "Đã đóng từ đủ 12 tháng trở lên trong vòng 24 tháng trước khi mất việc.", "Đã đóng từ đủ 06 tháng trở lên tính đến thời điểm doanh nghiệp giải thể.", "Chỉ cần đóng đủ 01 tháng ngay trước khi chấm dứt hợp đồng lao động."], ans: 1 },
+      { n: 40, q: "Theo quy định của pháp luật, loại hình bảo hiểm do các công ty bảo hiểm tổ chức thực hiện dựa trên sự thỏa thuận giữa bên mua và bên bán nhằm mục đích lợi nhuận được gọi là", opts: ["bảo hiểm xã hội bắt buộc.", "bảo hiểm y tế toàn dân.", "bảo hiểm thất nghiệp vĩ mô.", "bảo hiểm thương mại."], ans: 3 },
+      { n: 41, q: "Đặc điểm phân biệt mấu chốt của các sản phẩm bảo hiểm thương mại so với các loại hình bảo hiểm an sinh của Nhà nước là thể hiện ở tính chất nào sau đây?", opts: ["Mang tính tự nguyện và hoạt động vì mục đích lợi nhuận.", "Mang tính cưỡng bách tuyệt đối bởi các cơ quan tư pháp tỉnh.", "Không yêu cầu đóng phí bảo hiểm trước khi ký kết hợp đồng.", "Luôn do cơ quan bảo hiểm xã hội trực tiếp quản lý và chi trả."], ans: 0 },
+      { n: 42, q: "Biện pháp bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới đối với bên thứ ba thuộc loại hình bảo hiểm nào sau đây?", opts: ["Bảo hiểm thương mại được luật hóa bắt buộc tham gia.", "Bảo hiểm xã hội tự nguyện do Nhà nước tổ chức vận hành.", "Bảo hiểm thất nghiệp dành cho đối tượng lao động tự do.", "Bảo hiểm y tế hộ gia đình phi thương mại phi lợi nhuận."], ans: 0 },
+      { n: 43, q: "Theo quy định của pháp luật, một hệ thống tổng thể các chính sách và hoạt động can thiệp của Nhà nước và các lực lượng xã hội khác nhằm giảm mức độ nghèo đói, nâng cao năng lực tự bảo vệ của người dân trước các rủi ro vĩ mô được gọi là", opts: ["an sinh xã hội.", "biệt lập hóa thị trường.", "bảo hộ mậu dịch nội địa.", "độc quyền kinh doanh tỉnh."], ans: 0 },
+      { n: 44, q: "Hệ thống an sinh xã hội đóng vai trò là công cụ vĩ mô quan trọng hướng tới việc thực hiện các mục tiêu cốt lõi nào sau đây trong nền kinh tế thị trường?", opts: ["Triệt tiêu toàn bộ động lực sản xuất của tư nhân.", "Đảm bảo ổn định, phát triển và công bằng xã hội.", "Gia tăng khoảng cách phân hóa giàu nghèo tuyệt đối.", "Đóng cửa toàn bộ các hoạt động giao thương đối ngoại."], ans: 1 },
+      { n: 45, q: "Hệ thống chính sách an sinh xã hội hiện nay ở Việt Nam được cấu thành bởi mấy nhóm chính sách lớn hoạt động bổ trợ chặt chẽ cho nhau?", opts: ["Hai nhóm chính sách lớn.", "Ba nhóm chính sách lớn.", "Năm nhóm chính sách lớn.", "Bốn nhóm chính sách lớn."], ans: 3 },
+      { n: 46, q: "Theo quy định của pháp luật, nhóm chính sách nhằm mục tiêu kép tạo ra việc làm cho người lao động, hỗ trợ người thất nghiệp và đảm bảo mức sống tối thiểu cho hộ nghèo được gọi là", opts: ["chính sách trợ giúp xã hội khẩn cấp tiền mặt.", "chính sách dịch vụ xã hội cơ bản miễn phí.", "chính sách việc làm, thu nhập và giảm nghèo.", "chính sách bảo hiểm thương mại sinh lời."], ans: 2 },
+      { n: 47, q: "Hoạt động nào sau đây là ví dụ điển hình cho việc thực hiện chính sách việc làm, thu nhập và giảm nghèo trong hệ thống an sinh xã hội?", opts: ["Xây dựng bể xử lý chất thải công nghiệp cho nhà máy.", "Cấp thẻ bảo hiểm y tế bắt buộc cho giới tinh hoa tỉnh.", "Chương trình đào tạo nghề cho người lao động thất nghiệp.", "Tổ chức các hoạt động đàm phán thương mại song phương."], ans: 2 },
+      { n: 48, q: "Theo quy định của pháp luật, nhóm chính sách an sinh xã hội nhằm bảo vệ quyền lợi của người lao động trong các trường hợp gặp rủi ro như ốm đau, thai sản, tai nạn lao động và hưu trí được gọi là", opts: ["chính sách trợ giúp xã hội khẩn cấp.", "chính sách bảo hiểm xã hội.", "chính sách dịch vụ xã hội cơ bản.", "chính sách ưu đãi đặc quyền kinh tế."], ans: 1 },
+      { n: 49, q: "Hoạt động người lao động tự do chủ động tham gia bảo hiểm xã hội tự nguyện để tích lũy hưởng lương hưu khi về già là minh chứng cho việc thực hiện", opts: ["chính sách trợ giúp xã hội khẩn cấp.", "chính sách dịch vụ xã hội cơ bản.", "chính sách việc làm và xóa đói thuần túy.", "chính sách bảo hiểm xã hội."], ans: 3 },
+      { n: 50, q: "Theo quy định của pháp luật, nhóm chính sách cung cấp hỗ trợ tài chính trực tiếp bằng tiền mặt và các dịch vụ cần thiết cho những nhóm đối tượng dễ bị tổn thương, không tự lo được cho bản thân được gọi là", opts: ["chính sách bảo hiểm xã hội bắt buộc.", "chính sách trợ giúp xã hội.", "chính sách dịch vụ xã hội cơ bản.", "chính sách việc làm và tạo thu nhập vĩ mô."], ans: 1 },
+      { n: 51, q: "Hoạt động nào sau đây thể hiện việc thực hiện chính sách trợ giúp xã hội thường xuyên của Nhà nước đối với các đối tượng yếu thế trong xã hội?", opts: ["Trợ cấp xã hội hàng tháng cho trẻ em mồ côi không nơi nương tựa.", "Miễn hoàn toàn thuế thu nhập doanh nghiệp cho công ty tư nhân.", "Cho vay vốn ưu đãi quy mô lớn đối với các tập đoàn đa quốc gia.", "Kéo mạng lưới nước sạch sinh hoạt đến các khu đô thị cao cấp."], ans: 0 },
+      { n: 52, q: "Biện pháp cứu trợ, hỗ trợ tài chính đột xuất cho các hộ gia đình bị thiệt hại nặng nề do hỏa hoạn, bão lũ thiên tai phản ánh hình thức thực hiện của", opts: ["chính sách trợ giúp xã hội.", "chính sách bảo hiểm xã hội bắt buộc.", "chính sách dịch vụ xã hội cơ bản vĩ mô.", "chính sách việc làm và nâng cao tay nghề lao động."], ans: 0 },
+      { n: 53, q: "Theo quy định của pháp luật, nhóm chính sách tập trung vào việc đảm bảo cung cấp và tiếp cận các dịch vụ xã hội thiết yếu cho toàn bộ người dân được gọi là", opts: ["chính sách bảo hiểm xã hội bắt buộc.", "chính sách dịch vụ xã hội cơ bản.", "chính sách trợ giúp xã hội khẩn cấp tiền mặt.", "chính sách việc làm, thu nhập và giảm nghèo đói."], ans: 1 },
+      { n: 54, q: "Hệ thống các dịch vụ xã hội cơ bản thiết yếu mà Nhà nước có trách nhiệm đảm bảo cung cấp công bằng cho toàn dân hiện nay bao gồm các lĩnh vực nào?", opts: ["Kinh doanh chứng khoán, đầu tư mạo hiểm và dịch vụ ngân hàng.", "Khai thác khoáng sản thô, xuất khẩu dệt may và vận tải quốc tế.", "Giáo dục, y tế, nhà ở, nước sạch và vệ sinh môi trường, thông tin.", "Thành lập công ty, tuyển dụng nhân sự và quyết định quy mô kinh doanh."], ans: 2 },
+      { n: 55, q: "Hoạt động mở rộng hệ thống y tế công cộng, triển khai tiêm chủng mở rộng và giảm giá dịch vụ khám chữa bệnh cho người nghèo là biểu hiện của", opts: ["chính sách bảo hiểm xã hội bắt buộc.", "chính sách trợ giúp xã hội khẩn cấp tiền mặt.", "chính sách việc làm và nâng cao thu nhập chủ động.", "chính sách dịch vụ xã hội cơ bản."], ans: 3 },
+      { n: 56, q: "Biện pháp triển khai xây dựng hệ thống nhà ở xã hội và hỗ trợ vay vốn ưu đãi để mua nhà cho người có thu nhập thấp phản ánh nội dung của", opts: ["chính sách dịch vụ xã hội cơ bản.", "chính sách bảo hiểm xã hội bắt buộc.", "chính sách trợ giúp xã hội khẩn cấp tiền mặt.", "chính sách việc làm, thu nhập và giảm nghèo đói."], ans: 0 },
+      { n: 57, q: "Việc Nhà nước và xã hội thực hiện tốt hệ thống an sinh xã hội giúp thu hẹp khoảng cách giàu nghèo, tạo cơ hội ngang nhau cho mọi thành viên thể hiện vai trò nào?", opts: ["Duy trì lợi nhuận độc quyền.", "Triệt tiêu năng lực cạnh tranh.", "Đảm bảo công bằng xã hội.", "Tăng tỷ lệ thất nghiệp chu kỳ."], ans: 2 },
+      { n: 58, q: "Khi người dân được hệ thống an sinh xã hội bảo vệ an toàn trước các rủi ro bất ngờ, họ sẽ yên tâm hơn, giảm bớt các bất mãn, từ đó phát huy vai trò vĩ mô nào?", opts: ["Đóng cửa thị trường giao thương.", "Duy trì ổn định xã hội.", "Tăng gánh nặng nợ công chính chính phủ.", "Triệt tiêu hoàn toàn quan hệ đóng hưởng."], ans: 1 },
+      { n: 59, q: "Hệ thống an sinh xã hội mang lại niềm tin, giúp người dân yên tâm sản xuất, tự tin sáng tạo, hăng hái lao động đóng góp cho đất nước là biểu hiện của vai trò nào?", opts: ["Tạo động lực cho sự phát triển kinh tế - xã hội.", "Ngăn chặn sự chuyển dịch cấu trúc cơ cấu ngành.", "Xóa bỏ nghĩa vụ kê khai nộp thuế của công dân.", "Đóng đóng hoàn toàn thị trường lao động phi chính thức."], ans: 0 },
+      { n: 60, q: "Sự phát triển đồng bộ của các chính sách an sinh xã hội về y tế, giáo dục thiết yếu đóng vai trò trực tiếp trong việc thực hiện mục tiêu vĩ mô nào sau đây?", opts: ["Cải thiện chất lượng nguồn nhân lực.", "Triệt tiêu toàn bộ hệ thống y tế cơ sở.", "Tăng chi trực tiếp từ tiền túi của hộ nghèo.", "Giảm diện bao phủ của bảo hiểm xã hội."], ans: 0 },
+      { n: 61, q: "Cùng với quá trình phát triển bền vững của quốc gia, chủ thể nào sau đây có vai trò ngày càng được đề cao trong việc xây dựng và triển khai chính sách an sinh xã hội?", opts: ["Các công ty bảo hiểm nước ngoài.", "Nhà nước.", "Các hộ kinh doanh nhỏ lẻ cấp xã.", "Các tổ chức tài chính mạo hiểm quốc tế."], ans: 1 },
+      { n: 62, q: "Xu hướng phát triển hiện nay của hệ thống an sinh xã hội nước ta nhằm đáp ứng tốt hơn nhu cầu chính đáng của toàn bộ người dân được biểu hiện thông qua khía cạnh nào?", opts: ["Thu hẹp đối tượng thụ hưởng và cắt giảm các khoản trợ cấp tiền mặt.", "Chuyển giao hoàn toàn trách nhiệm an sinh cho khu vực tư nhân kiếm lời.", "Diện bảo vệ ngày càng mở rộng, nội dung ngày càng phong phú, đa dạng.", "Áp dụng mức phí đóng cao nhất và triệt tiêu tính chia sẻ nội khối."], ans: 2 },
+      { n: 63, q: "Việc giảm tỷ lệ thất nghiệp ở khu vực thành thị đã phản ánh hiệu quả của chính sách an sinh xã hội nào dưới đây mà tỉnh M đã thực hiện?", opts: ["Chính sách bảo hiểm.", "Chính sách giảm nghèo.", "Chính sách việc làm.", "Chính sách thu nhập."], ans: 2 },
+      { n: 64, q: "Chính sách an sinh xã hội nào dưới đây mà tỉnh M triển khai đã giúp các hộ nghèo từng bước ổn định cuộc sống?", opts: ["Chính sách dịch vụ xã hội.", "Chính sách xóa đói, giảm nghèo.", "Chính sách trợ giúp xã hội.", "Chính sách bảo hiểm xã hội."], ans: 1 },
+      { n: 65, q: "Nội dung nào dưới đây không thể hiện vai trò của việc thực hiện chính sách an sinh xã hội mà tỉnh M đã triển khai?", opts: ["Giải quyết vấn đề việc làm.", "Tăng thu nhập cho người dân.", "Thúc đẩy sự phân hóa giàu nghèo.", "Giúp người nghèo ổn định cuộc sống."], ans: 2 },
+      { n: 66, q: "Việc nhà nước triển khai chính sách bảo hiểm xã hội và chương trình xóa đói giảm nghèo là thực hiện chỉ tiêu nào dưới đây của phát triển kinh tế?", opts: ["Chỉ số tiến bộ xã hội.", "Tổng thu nhập quốc dân.", "Tổng sản phẩm quốc dân.", "Thu nhập theo đầu người."], ans: 0 },
+      { n: 67, q: "Hệ thống bảo hiểm là một trong những trụ cột của chính sách an sinh xã hội nào dưới đây?", opts: ["Chính sách việc làm.", "Chính sách thu nhập.", "Chính sách giảm nghèo.", "Chính sách bảo hiểm."], ans: 3 },
+      { n: 68, q: "Việc các đối tượng yếu thế được nhận sự hỗ trợ từ nguồn ngân sách nhà nước là thể hiện chính sách an sinh xã hội nào dưới đây của nhà nước?", opts: ["Chính sách bảo hiểm xã hội.", "Chính sách giảm nghèo, thu nhập.", "Chính sách dịch vụ xã hội cơ bản.", "Chính sách trợ giúp xã hội."], ans: 3 },
+      { n: 69, q: "Việc thực hiện tốt các chính sách an sinh xã hội đối với các đối tượng là người yếu thế trong xã hội có vai trò nào dưới đây?", opts: ["Tạo bình đẳng trong xã hội.", "Giúp họ bớt tự ti, mặc cảm.", "Tạo gánh nặng cho xã hội.", "Gia tăng khoảng cách giàu nghèo."], ans: 0 },
+      { n: 70, q: "Nội dung nào dưới đây không góp phần vào việc hỗ trợ, trợ giúp các lực lượng yếu thế trong xã hội với hệ thống chính sách an sinh xã hội của nước ta?", opts: ["Hỗ trợ về y tế và bảo hiểm.", "Ngăn cản họ tiếp cận dịch vụ xã hội.", "Xây dựng trung tâm bảo trợ xã hội.", "Trợ cấp kinh phí hàng tháng."], ans: 1 },
+      { n: 71, q: "Để giúp các đối tượng yếu thế trong xã hội, nhà nước cần đẩy mạnh thực hiện chính sách an sinh xã hội nào dưới đây?", opts: ["Chính sách trợ giúp xã hội.", "Chính sách việc làm.", "Chính sách giáo dục.", "Chính sách xóa đói giảm nghèo."], ans: 0 },
+      { n: 72, q: "Theo quy định của pháp luật, một tài liệu tổng hợp, mô tả chi tiết về một ý tưởng kinh doanh, các mục tiêu cần đạt được, cách thức thực hiện và các nguồn lực cần thiết được gọi là gì?", opts: ["Kế hoạch kinh doanh.", "Báo cáo tài chính năm.", "Ý đồ chiến lược vĩ mô.", "Biểu đồ phân bổ ngân sách."], ans: 0 },
+      { n: 73, q: "Hệ thống tài liệu mô tả chi tiết kế hoạch kinh doanh đóng vai trò như một công cụ gì cho hành trình khởi nghiệp của chủ thể?", opts: ["Sổ nhật ký thu chi.", "Giấy chứng nhận pháp lý.", "Hợp đồng lao động.", "Bản vẽ chi tiết."], ans: 3 },
+      { n: 74, q: "Việc lập kế hoạch kinh doanh một cách khoa học và chi tiết sẽ giúp chủ thể kinh doanh xác định được nhiệm vụ nào sau đây?", opts: ["Xác định được các nhiệm vụ chủ yếu.", "Triệt tiêu toàn bộ rủi ro thị trường.", "Tự động thu hút mọi nguồn vốn đầu tư.", "Loại bỏ hoàn toàn nghĩa vụ đóng thuế."], ans: 0 },
+      { n: 75, q: "Theo quy định của pháp luật, một trong những nội dung cơ bản của kế hoạch kinh doanh đóng vai trò là hạt nhân ban đầu, mô tả sản phẩm hoặc dịch vụ bạn muốn cung cấp là gì?", opts: ["Mục tiêu kinh doanh.", "Ý tưởng kinh doanh.", "Chiến lược kinh doanh.", "Đánh giá rủi ro vận hành."], ans: 1 },
+      { n: 76, q: "Nội dung cơ bản nào của kế hoạch kinh doanh mô tả những kết quả cụ thể mà doanh nghiệp muốn đạt được về doanh thu, lợi nhuận hoặc thị phần?", opts: ["Ý tưởng kinh doanh.", "Mục tiêu kinh doanh.", "Chiến lược kinh doanh.", "Phân tích các điều kiện."], ans: 1 },
+      { n: 77, q: "Theo quy định của pháp luật, việc xem xét các yếu tố bên trong như tài chính, nhân sự và các yếu tố bên ngoài như thị trường, đối thủ cạnh tranh thuộc nội dung nào?", opts: ["Xác định các chiến lược kinh doanh dài hạn.", "Đánh giá các rủi ro tiềm ẩn và biện pháp xử lý.", "Phân tích các điều kiện thực hiện ý tưởng kinh doanh.", "Xác định kế hoạch tổ chức thực hiện chiến lược."], ans: 2 },
+      { n: 78, q: "Nội dung cơ bản nào của kế hoạch kinh doanh được định nghĩa là lộ trình tổng thể để doanh nghiệp đạt được mục tiêu thông qua các chiến lược marketing, sản phẩm, giá?", opts: ["Chiến lược kinh doanh.", "Ý tưởng kinh doanh.", "Mục tiêu kinh doanh.", "Tổ chức thực hiện."], ans: 0 },
+      { n: 79, q: "Việc chi tiết hóa các hoạt động cần làm, ai làm, làm khi nào, nguồn lực nào cần dùng để biến chiến lược thành hiện thực phản ánh nội dung cơ bản nào?", opts: ["Đánh giá các rủi ro tiềm ẩn.", "Phân tích các điều kiện thực hiện.", "Xác định mục tiêu kinh doanh.", "Kế hoạch tổ chức thực hiện chiến lược."], ans: 3 },
+      { n: 80, q: "Nội dung cơ bản nào của kế hoạch kinh doanh tập trung vào việc nhận diện những nguy cơ có thể xảy ra và chuẩn bị các phương án dự phòng để giảm tác động tiêu cực?", opts: ["Phân tích các điều kiện thực hiện ý tưởng.", "Xác định các chiến lược kinh doanh tổng thể.", "Đánh giá các rủi ro tiềm ẩn và biện pháp xử lý.", "Xác định kế hoạch tổ chức thực hiện."], ans: 2 },
+      { n: 81, q: "Việc lập kế hoạch kinh doanh mang lại lợi ích thiết thực nào sau đây khi giúp chủ thể nắm bắt tình hình thực tế và đưa ra những hướng đi cụ thể?", opts: ["Tầm nhìn dài hạn.", "Định hướng rõ ràng.", "Chủ động và linh hoạt.", "Loại bỏ chi phí sản xuất."], ans: 1 },
+      { n: 82, q: "Lợi ích nào của việc lập kế hoạch kinh doanh giúp người kinh doanh chủ động thực hiện và dễ dàng điều chỉnh phương hướng khi thị trường có biến động?", opts: ["Chủ động và linh hoạt.", "Định hướng rõ ràng.", "Tầm nhìn dài hạn.", "Xác định nội lực bản thân."], ans: 0 },
+      { n: 83, q: "Việc lập kế hoạch kinh doanh giúp người kinh doanh có tầm nhìn tốt hơn cho tương lai, lường trước các cơ hội và thách thức phản ánh lợi ích nào?", opts: ["Định hướng rõ ràng.", "Chủ động và linh hoạt.", "Tiết kiệm nguồn vốn.", "Tầm nhìn dài hạn."], ans: 3 },
+      { n: 84, q: "Quy trình xây dựng bản kế hoạch kinh doanh bắt buộc phải thực hiện theo trình tự hợp lý, trong đó bước khởi đầu quan trọng nhất là gì?", opts: ["Xác định mục tiêu kinh doanh.", "Phân tích các điều kiện thực hiện.", "Xác định ý tưởng kinh doanh.", "Xác định chiến lược kinh doanh."], ans: 2 },
+      { n: 85, q: "Trong quy trình các bước lập kế hoạch kinh doanh, bước thứ hai đòi hỏi chủ thể phải đặt ra các chỉ tiêu cụ thể tuân thủ nguyên tắc SMART được gọi là gì?", opts: ["Xác định ý tưởng kinh doanh.", "Xác định mục tiêu kinh doanh.", "Phân tích các điều kiện thực hiện.", "Xác định chiến lược kinh doanh."], ans: 1 },
+      { n: 86, q: "Ở bước nào trong quy trình lập kế hoạch kinh doanh, người lập kế hoạch phải đi sâu đánh giá các điểm mạnh, điểm yếu, cơ hội và thách thức (SWOT)?", opts: ["Bước 1: Xác định ý tưởng kinh doanh.", "Bước 2: Xác định mục tiêu kinh doanh.", "Bước 3: Phân tích các điều kiện thực hiện ý tưởng kinh doanh.", "Bước 4: Xác định chiến lược kinh doanh."], ans: 2 },
+      { n: 87, q: "Bước nào trong quy trình lập kế hoạch kinh doanh thực hiện chuyển ý tưởng thành các đầu việc cụ thể, chi tiết về người chịu trách nhiệm, thời gian và nguồn lực?", opts: ["Bước 4: Xác định chiến lược kinh doanh và kế hoạch thực hiện.", "Bước 3: Phân tích các điều kiện thực hiện ý tưởng.", "Bước 2: Xác định mục tiêu kinh doanh theo SMART.", "Bước 5: Đánh giá cơ hội, rủi ro và biện pháp xử lý."], ans: 0 },
+      { n: 88, q: "Quy trình các bước lập kế hoạch kinh doanh kết thúc bằng bước hành động thiết thực nào sau đây nhằm đảm bảo doanh nghiệp không bị phá sản khi gặp biến cố?", opts: ["Bước 5: Đánh giá cơ hội, rủi ro và biện pháp xử lý.", "Bước 4: Xác định chiến lược kinh doanh chi tiết.", "Bước 3: Phân tích các điều kiện thực hiện ý tưởng.", "Bước 2: Xác định mục tiêu kinh doanh cụ thể."], ans: 0 },
+      { n: 89, q: "Khi áp dụng tiêu chuẩn đặt mục tiêu theo nguyên tắc SMART, yếu tố Specific (chữ S) đòi hỏi mục tiêu kinh doanh phải đảm bảo tính chất gì?", opts: ["Khả thi.", "Thực tế.", "Có thời hạn.", "Cụ thể."], ans: 3 },
+      { n: 90, q: "Tiêu chuẩn Measurable (chữ M) trong nguyên tắc SMART đặt ra yêu cầu mục tiêu kinh doanh của doanh nghiệp phải có đặc điểm gì?", opts: ["Rõ ràng, dễ hiểu.", "Đo lường được.", "Phù hợp thực tế.", "Khả thi về vốn."], ans: 1 },
+      { n: 91, q: "Bản chất của câu hỏi nhận diện nào sau đây thường được sử dụng để xác định khía cạnh 'Nội dung cơ bản của kế hoạch kinh doanh'?", opts: ["Mục nào sau đây thuộc nội dung của kế hoạch?", "Bước đầu tiên để lập kế hoạch kinh doanh là gì?", "Trình tự các bước lập kế hoạch kinh doanh là gì?", "Bước tiếp theo sau khi đặt mục tiêu là gì?"], ans: 0 },
+      { n: 92, q: "Nội dung nào dưới đây thể hiện chị D đã biết xác định ý tưởng khi lập kế hoạch kinh doanh?", opts: ["Mở cửa hàng để bán.", "Thuê lao động bán hàng.", "Sử dụng mạng xã hội.", "Kinh doanh cây cảnh."], ans: 3 },
+      { n: 93, q: "Việc làm nào dưới đây thể hiện khả năng phân tích các điều kiện thực hiện ý tưởng kinh doanh của chị D?", opts: ["Thành lập doanh nghiệp sau hai năm.", "Thiếu kinh nghiệm nên chưa thành công.", "Lựa chọn kinh doanh cây cảnh.", "Nhu cầu về mặt hàng cây cảnh lớn."], ans: 3 },
+      { n: 94, q: "Chị D đã xác định cho mình mục tiêu kinh doanh là", opts: ["mở rộng sản xuất.", "thành lập doanh nghiệp.", "lập thân, lập nghiệp.", "đẩy mạnh truyền thông."], ans: 1 },
+      { n: 95, q: "Nội dung nào dưới đây thể hiện việc xác định ý tưởng kinh doanh của anh H?", opts: ["Đẩy mạnh quảng cáo sản phẩm.", "Xây dựng chuỗi cửa hàng.", "Mở cửa hàng chất lượng cao.", "Kinh doanh thực phẩm sạch."], ans: 3 },
+      { n: 96, q: "Nội dung nào dưới không thể hiện việc phân tích các điều kiện thực hiện ý tưởng kinh doanh?", opts: ["Cam kết với người tiêu dùng.", "Mở rộng quy mô cửa hàng.", "Sản phẩm có nhu cầu lớn.", "Quảng cáo giới thiệu sản phẩm."], ans: 0 },
+      { n: 97, q: "Anh H đã xác định mục tiêu kinh doanh của mình đó là", opts: ["sản phẩm đang có nhu cầu lớn.", "xây dựng chuỗi thực phẩm sạch.", "tiếp cận nhu cầu người tiêu dùng.", "quảng cáo giới thiệu sản phẩm."], ans: 1 },
+      { n: 98, q: "Nội dung nào dưới đây thể hiện việc ông M đã biết xác định mục tiêu kinh doanh của mình?", opts: ["Xây dựng thương hiệu ô tô Việt.", "Trang bị kiến thức cơ bản.", "Vận dụng chính sách nhà nước.", "Nắm bắt cơ hội để kinh doanh."], ans: 0 },
+      { n: 99, q: "Nội dung nào dưới đây thể hiện việc ông M đã biết xác định ý tưởng kinh doanh?", opts: ["Khám phá ngành công nghiệp ô tô.", "Lắp ráp và kinh doanh ô tô Việt.", "Tạo dựng hiệu hiệu ô tô Việt.", "Tham gia sửa chữa ô tô, xe máy."], ans: 1 },
+      { n: 100, q: "Việc làm nào dưới đây thể hiện ông M đã biết phân tích các điều kiện thực hiện ý tưởng kinh doanh?", opts: ["Lắp ráp và kinh doanh ô tô Việt.", "Xây dựng thương hiệu ô tô Việt.", "Nhận thấy nhu cầu trong nước cao.", "Tạo dựng mối quan hệ rộng rãi."], ans: 2 },
+      { n: 101, q: "Theo quy định của pháp luật, khái niệm trách nhiệm xã hội của doanh nghiệp (CSR) bao hàm toàn bộ các chính sách và những việc làm cụ thể mang tính chất nào sau đây?", opts: ["Hoàn toàn tự nguyện không chịu sự giám sát từ tỉnh.", "Vừa bắt buộc vừa mang tính tự nguyện đối với xã hội.", "Duy nhất bắt buộc nhằm tối đa hóa thặng dư nội bộ.", "Biệt lập hóa mọi lợi ích kinh tế với cộng đồng xã."], ans: 1 },
+      { n: 102, q: "Hình thức trách nhiệm xã hội nào sau đây được xác định là nền tảng tối cao và quan trọng nhất của một doanh nghiệp trong tháp cấu trúc thực hiện?", opts: ["Trách nhiệm pháp lý.", "Trách nhiệm đạo đức.", "Trách nhiệm nhân văn.", "Trách nhiệm kinh tế."], ans: 3 },
+      { n: 103, q: "Mục tiêu cốt lõi đặt ra ở tầng trách nhiệm kinh tế yêu cầu các doanh nghiệp khi vận hành trên thị trường phải làm gì?", opts: ["Hoạt động có hiệu quả kinh tế và tạo ra lợi nhuận.", "Giải thể toàn bộ nhà xưởng để chuyển sang từ thiện.", "Chỉ cung cấp sản phẩm miễn phí cho bà con trong xã.", "Trốn tránh mọi nghĩa vụ thuế đối với chính quyền tỉnh."], ans: 0 },
+      { n: 104, q: "Khi một doanh nghiệp tiến hành đầu tư vào máy móc hiện đại, đổi mới công nghệ và quy trình sản xuất để nâng cao năng suất lao động, doanh nghiệp đó đang thực hiện hình thức trách nhiệm nào?", opts: ["Trách nhiệm kinh tế.", "Trách nhiệm pháp lý.", "Trách nhiệm đạo đức.", "Trách nhiệm nhân văn."], ans: 0 },
+      { n: 105, q: "Biểu hiện nào sau đây thuộc nội dung thực hiện khía cạnh trách nhiệm kinh tế của doanh nghiệp đối với người lao động?", opts: ["Ép buộc công nhân tăng ca liên tục không chi trả thù lao thỏa đáng.", "Miễn trừ hoàn toàn nghĩa vụ ký kết các văn bản hợp đồng làm việc.", "Trả lương, thưởng, phúc lợi xứng đáng và tạo việc làm ổn định.", "Chuyển giao toàn bộ quyền điều hành cơ sở cho các tổ chức tình nguyện."], ans: 2 },
+      { n: 106, q: "Doanh nghiệp thực hiện tốt khía cạnh trách nhiệm kinh tế đối với người tiêu dùng thông qua hành vi cụ thể nào sau đây?", opts: ["Tự ý nâng giá bán sản phẩm lên mức cao nhất để trục lợi bất chính.", "Cắt giảm toàn bộ tiêu chuẩn an toàn kỹ thuật nhằm tiết kiệm vốn.", "Ngừng cung ứng tất cả các sản phẩm thiết yếu ra bối cảnh thị trường.", "Cung cấp hàng hóa dịch vụ đáp ứng nhu cầu với mức giá hợp lý."], ans: 3 },
+      { n: 107, q: "Theo định nghĩa pháp lý, nghĩa vụ của doanh nghiệp phải tuân thủ tuyệt đối các quy định của pháp luật hiện hành trong mọi hoạt động sản xuất kinh doanh được gọi là gì?", opts: ["Trách nhiệm pháp lý.", "Trách nhiệm kinh tế.", "Trách nhiệm đạo đức.", "Trách nhiệm nhân văn."], ans: 0 },
+      { n: 108, q: "Khía cạnh nào sau đây thuộc nội dung thực hiện chính của chủ doanh nghiệp đối với các quy định pháp luật về Thuế?", opts: ["Kê khai sai lệch số liệu doanh thu hằng tháng nhằm mục đích trốn thuế.", "Kê khai trung thực, nộp thuế đầy đủ và đúng hạn vào ngân sách.", "Chỉ chấp hành đóng thuế khi có lệnh cưỡng chế từ cơ quan chức năng.", "Tự ý ấn định các mức thuế suất ưu đãi hằng năm cho cơ sở của mình."], ans: 1 },
+      { n: 109, q: "Việc doanh nghiệp tiến hành ký kết hợp đồng đúng quy định, đảm bảo an toàn lao động và đóng bảo hiểm xã hội đầy đủ cho nhân viên là minh chứng cho việc tuân thủ pháp luật về", opts: ["môi trường.", "tiêu dùng.", "quảng cáo.", "lao động."], ans: 3 },
+      { n: 110, q: "Theo quy định của pháp luật, việc doanh nghiệp triển khai hệ thống xử lý chất thải đạt chuẩn, không gây ô nhiễm sinh thái phản ánh việc thực hiện tốt pháp luật về", opts: ["môi trường.", "lao động.", "tiêu dùng.", "tài chính."], ans: 0 },
+      { n: 111, q: "Việc doanh nghiệp cam kết đảm bảo chất lượng sản phẩm an toàn, không kinh doanh hàng giả, hàng kém chất lượng phản ánh nội dung thực hiện pháp luật về", opts: ["môi trường.", "tiêu dùng.", "lao động.", "nhân sự."], ans: 1 },
+      { n: 112, q: "Hình thức trách nhiệm yêu cầu doanh nghiệp thực hiện các hoạt động kinh doanh một cách công bằng, ngay cả khi không bị pháp luật ràng buộc trực tiếp được gọi là gì?", opts: ["Trách nhiệm đạo đức.", "Trách nhiệm pháp lý.", "Trách nhiệm kinh tế.", "Trách nhiệm nhân văn."], ans: 0 },
+      { n: 113, q: "Nội dung nào sau đây phản ánh đúng hành vi ứng xử phù hợp với khía cạnh trách nhiệm đạo đức của một doanh nghiệp văn minh?", opts: ["Phá giá thị trường và cạnh tranh không lành mạnh để triệt hạ đối thủ.", "Gây áp lực lớn và tăng cường bóc lột sức lao động của công nhân.", "Trung thực trong quảng cáo và minh bạch thông tin sản phẩm.", "Bán hàng kém chất lượng ra xã hội vì pháp luật chưa có chế tài cấm."], ans: 2 },
+      { n: 114, q: "Bản chất cốt lõi của trách nhiệm đạo đức doanh nghiệp trong hệ thống các hình thức thực hiện được khái quát qua mệnh đề nào sau đây?", opts: ["Tuân thủ tuyệt đối theo sàn quy định bắt buộc của tỉnh.", "Tự nguyện cho đi toàn bộ nguồn tài sản tích lũy của xưởng.", "Hoạt động có hiệu quả kinh tế nhằm sinh lời tối đa bằng mọi cách.", "Làm điều đúng, ngay cả khi không có ai bắt buộc."], ans: 3 },
+      { n: 115, q: "Hình thức trách nhiệm mang tính tự nguyện, thể hiện mức độ cao nhất khi doanh nghiệp tự mình tham gia các hoạt động thiện nguyện, nhân đạo được gọi là gì?", opts: ["Trách nhiệm nhân văn.", "Trách nhiệm kinh tế.", "Trách nhiệm pháp lý.", "Trách nhiệm đạo đức."], ans: 0 },
+      { n: 116, q: "Việc doanh nghiệp chủ động tham gia tài trợ học bổng, xây dựng trường học vùng khó khăn hoặc hỗ trợ nhân dân vùng thiên tai bão lũ phản ánh hình thức trách nhiệm nào?", opts: ["Trách nhiệm pháp lý.", "Trách nhiệm nhân văn.", "Trách nhiệm kinh tế.", "Trách nhiệm đạo đức."], ans: 1 },
+      { n: 117, q: "Hành động nào sau đây là minh chứng cho việc doanh nghiệp thực hiện tốt khía cạnh trách nhiệm nhân văn đối với cộng đồng xã hội?", opts: ["Kê khai đầy đủ số thuế giá trị gia tăng hằng tháng của nhà máy.", "Đầu tư đổi mới hệ thống dây chuyền công nghệ để nâng cao công suất.", "Tổ chức các chương trình khám chữa bệnh miễn phí cho người nghèo.", "Đảm bảo tính an toàn và chất lượng chính xác của sản phẩm bán ra."], ans: 2 },
+      { n: 118, q: "Đối với xã hội, việc các chủ thể doanh nghiệp thực hiện nghiêm túc trách nhiệm xã hội sẽ mang lại ý nghĩa thiết thực nào sau đây?", opts: ["Góp phần thúc đẩy sự phát triển bền vững của đất nước.", "Loại bỏ hoàn toàn tính cạnh tranh giữa các thành phần kinh tế.", "Miễn trừ toàn bộ các nghĩa vụ pháp lý cho người tiêu dùng tỉnh.", "Giúp cơ quan quản lý vĩ mô xóa bỏ cơ chế thu thuế hằng năm."], ans: 0 },
+      { n: 119, q: "Đối với chính doanh nghiệp, việc triển khai đồng bộ các hoạt động trách nhiệm xã hội sẽ mang lại giá trị lợi ích trực tiếp nào sau đây?", opts: ["Cho phép doanh nghiệp được phép sản xuất các mặt hàng bị cấm.", "Miễn trừ hoàn toàn nghĩa vụ đóng bảo hiểm xã hội cho lao động xã.", "Giúp doanh nghiệp độc quyền định đoạt giá bán trên thị trường đặc khu.", "Tạo ra hình ảnh thương hiệu tích cực và tăng lợi thế cạnh tranh."], ans: 3 },
+      { n: 120, q: "Khi thực hiện nhiệm vụ điều hành doanh nghiệp, một trong những trách nhiệm của chủ doanh nghiệp và nhà quản lý đối với người lao động là gì?", opts: ["Tự ý miễn trừ việc đóng bảo hiểm y tế cho công nhân nhà xưởng.", "Xây dựng môi trường làm việc thân thiện, an toàn trong doanh nghiệp.", "Chỉ thực hiện các hoạt động từ thiện khi có lệnh cưỡng chế công.", "Tối đa hóa lợi nhuận kinh tế bằng mọi cách bất chấp luật định."], ans: 1 },
+      { n: 121, q: "Việc hỗ trợ kinh phí cho học sinh có hoàn cảnh đặc biệt khó khăn trong xã được đi học đại học và tham gia các hoạt động cộng đồng trong xã là thể hiện trách nhiệm xã hội nào dưới đây của doanh nghiệp?", opts: ["Trách nhiệm kinh tế.", "Trách nhiệm nhân văn.", "Trách nhiệm pháp lý.", "Trách nhiệm địa phương."], ans: 1 },
+      { n: 122, q: "Danh hiệu thực hiện tốt nghĩa vụ nộp thuế mà công ty đạt được phản ánh việc thực hiện tốt trách nhiệm nào dưới đây của doanh nghiệp?", opts: ["Trách nhiệm kinh tế.", "Trách nhiệm pháp lý.", "Trách nhiệm nhân văn.", "Trách nhiệm đạo đức."], ans: 1 },
+      { n: 123, q: "Việc làm nào dưới đây của doanh nghiệp V không thể hiện trách nhiệm kinh tế của doanh nghiệp khi tiến hành sản xuất, kinh doanh?", opts: ["Cung cấp các sản phẩm có chất lượng cao.", "Hỗ trợ kinh phí cho học sinh theo học đại học.", "Giải quyết việc làm cho lao động địa phương.", "Sản xuất sản phẩm thân thiện với môi trường."], ans: 1 },
+      { n: 124, q: "Việc công ty A chú trọng lựa chọn những nhà cung cấp tuân thủ đúng các quy định của Nhà nước về hồ sơ pháp lí là thể hiện trách nhiệm xã hội nào dưới đây của doanh nghiệp?", opts: ["Trách nhiệm đạo đức.", "Trách nhiệm công vụ.", "Trách nhiệm pháp lý.", "Trách nhiệm kinh tế."], ans: 2 },
+      { n: 125, q: "Quá trình công ty A kiểm soát chặt chẽ chất lượng đầu vào để đảm bảo hàng hóa bán cho người tiêu dùng luôn có chất lượng tốt nhất như đã cam kết là đã thực hiện tốt trách nhiệm xã hội nào dưới đây của doanh nghiệp?", opts: ["Trách nhiệm kinh tế.", "Trách nhiệm pháp lý.", "Trách nhiệm nhân văn.", "Trách nhiệm đạo đức."], ans: 0 },
+      { n: 126, q: "Nội dung nào dưới đây thể hiện ý nghĩa của việc thực hiện trách nhiệm xã hội của doanh nghiệp khi kinh doanh?", opts: ["Kiểm soát đầu vào.", "Tuân thủ pháp lý.", "Doanh thu tăng cao.", "Cam kết sản phẩm."], ans: 2 }
+    ];
+
+    const TF_QUESTIONS = [
+      { n: 1, ctx: "Một nền kinh tế vĩ mô muốn đạt được sự thịnh vượng lâu dài cần phải giải quyết tốt mối quan hệ giữa các con số tăng trưởng và chất lượng đời sống xã hội. Giả sử tại một tỉnh miền Trung, quy mô tổng sản phẩm quốc nội (GDP) đạt mức tăng trưởng ấn tượng 9% trong năm tài chính nhờ sự mở rộng mạnh mẽ của các nhà máy sản xuất thâm dụng nguyên liệu thô. Tuy nhiên, báo cáo thống kê chuyên sâu cho thấy chỉ số tổng thu nhập quốc dân (GNI) của công dân địa phương lại tăng trưởng chậm hơn đáng kể do phần lớn lợi nhuận ròng tạo ra trong lãnh thổ thuộc về các tập đoàn đa quốc gia và được chuyển về nước họ. Đồng thời, hệ số Gini đo lường mức độ bất bình đẳng thu nhập tại các xã vùng cao có xu hướng tăng thêm 0,05 điểm, và các chuyên gia cảnh báo môi trường sinh thái đang bị suy thoái do rác thải sản xuất chưa được xử lý triệt để.", items: [
+        { k: "a", t: "Tốc độ tăng trưởng GDP đạt mức 9% phản ánh sự gia tăng về mặt lượng (quy mô sản lượng), là biểu hiện định lượng của sự phát triển kinh tế địa phương.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Chỉ số GNI của công dân tỉnh này tăng trưởng chậm hơn GDP chứng tỏ thu nhập ròng từ nước ngoài của địa phương đang nhận giá trị là một số dương dồi dào.", ans: false, ex: "GNI tăng chậm hơn GDP chứng tỏ lợi nhuận chuyển ra nước ngoài lớn hơn thu về từ nước ngoài, thu nhập ròng nhận giá trị âm" },
+        { k: "c", t: "Chỉ số hệ số Gini tăng thêm 0,05 điểm là tín hiệu tích cực cho thấy thành quả tăng trưởng kinh tế đang được phân phối hoàn toàn bình đẳng giữa các tầng lớp dân cư.", ans: false, ex: "Hệ số Gini tiến gần về mức 1 (tăng từ mức cũ) phản ánh khoảng cách chênh lệch giàu nghèo nới rộng, gia tăng bất bình đẳng xã hội" },
+        { k: "d", t: "Việc chạy theo con số tăng trưởng GDP dựa trên thâm dụng tài nguyên thô và gây ô nhiễm môi trường là biểu hiện đi ngược lại với mục tiêu phát triển bền vững.", ans: true, ex: "Đúng" }
+      ]},
+      { n: 2, ctx: "Khi xem xét dữ liệu của một quốc gia đang phát triển, các chuyên gia ghi nhận chỉ số GDP bình quân đầu người tăng trưởng đều đặn 7% mỗi năm. Dù vậy, chỉ số phát triển con người (HDI) tổng hợp lại có xu hướng cải thiện rất chậm do tiêu chí chỉ số tuổi thọ trung bình khi sinh bị chững lại vì hệ thống y tế công lập vùng nông thôn chưa được nâng cấp. Đồng thời, do lợi ích từ tăng trưởng sản lượng chủ yếu tập trung vào nhóm thiểu số cư dân thượng lưu ở các đô thị lớn, hệ số Gini đo lường mức độ bất bình đẳng phân phối thu nhập đã tăng mạnh từ mức 0,3 lên mức 0,5, cảnh báo nguy cơ tiềm ẩn gây bất ổn nội bộ.", items: [
+        { k: "a", t: "Chỉ số GDP bình quân đầu người tăng trưởng đều đặn là thước đo định lượng phản ánh toàn diện mọi lĩnh vực chất lượng sống về mặt tinh thần của con người.", ans: false, ex: "GDP bình quân đầu người chỉ là chỉ tiêu kinh tế phản ánh mức thu nhập trung bình, không thể hiện toàn bộ đời sống xã hội tinh thần" },
+        { k: "b", t: "Chỉ số phát triển con người (HDI) là chỉ số phức hợp được cấu thành từ việc tính trung bình nhân của ba chỉ số thành phần bao gồm tuổi thọ, giáo dục và thu nhập.", ans: true, ex: "Đúng" },
+        { k: "c", t: "Giá trị hệ số Gini tăng mạnh từ mức 0,3 lên mức 0,5 phản ánh khoảng cách giàu nghèo đang được thu hẹp tiến về mức bình đẳng tuyệt đối.", ans: false, ex: "Hệ số Gini tăng mạnh từ mức 0,3 lên mức 0,5 phản ánh khoảng cách phân hóa giàu nghèo nới rộng, gia tăng sự bất bình đẳng xã hội" },
+        { k: "d", t: "Một quốc gia có quy mô sản lượng tăng cao nhưng chỉ số xã hội suy giảm chứng tỏ nền kinh tế đó mới chỉ có tăng trưởng chứ chưa đạt phát triển kinh tế toàn diện.", ans: true, ex: "Đúng" }
+      ]},
+      { n: 3, ctx: "Trong chiến lược phát triển vĩ mô, xây dựng một môi trường kinh doanh minh bạch và ổn định là yếu tố quyết định để thu hút các nguồn lực tài chính, chất xám từ bên ngoài. Tại một vùng kinh tế trọng điểm thuộc tỉnh N, nhờ triển khai chính sách thông thoáng, địa phương đã thu hút thành công lượng lớn vốn đầu tư trực tiếp nước ngoài (FDI) từ các tập đoàn công nghệ toàn cầu đến đặt văn phòng và xây dựng hệ thống nhà máy sản xuất thông minh khép kín. Dòng vốn dồi dào này đi kèm với việc luân chuyển khoa học – công nghệ tiên tiến, kỹ năng chuyên môn cao và kinh nghiệm quản lý hiện đại mà trong nước còn thiếu, trực tiếp tạo ra hàng triệu việc làm mới, giúp nâng cao thù lao tiền lương và rút ngắn khoảng cách phát triển.", items: [
+        { k: "a", t: "Các quốc gia chủ động xây dựng môi trường kinh doanh minh bạch, ổn định sẽ tạo ra sức hút mạnh mẽ đối với dòng vốn FDI.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Việc các tập đoàn toàn cầu đầu tư xây dựng hệ thống nhà máy sản xuất thông minh trực tiếp tại tỉnh N là hình thức đầu tư gián tiếp nước ngoài.", ans: false, ex: "Việc xây dựng nhà máy, lập cơ sở sản xuất trực tiếp và điều hành vốn là biểu hiện của đầu tư trực tiếp nước ngoài (FDI)." },
+        { k: "c", t: "Tiếp cận khoa học – công nghệ tiên tiến và kinh nghiệm quản lý hiện đại từ hội nhập là con đường quan trọng để các nước đang phát triển rút ngắn khoảng cách.", ans: true, ex: "Đúng" },
+        { k: "d", t: "Sự phát triển của các ngành liên quan đến đầu tư nước ngoài đóng vai trò an sinh quan trọng khi tạo cơ hội việc làm và nâng cao thu nhập cho lao động.", ans: true, ex: "Đúng" }
+      ]},
+      { n: 4, ctx: "Quá trình hội nhập kinh tế quốc tế diễn ra phong phú và đa dạng, được cơ quan quản lý phân loại đồng bộ theo phạm vi địa lý và tính chất của các mối quan hệ hoạt động hàng ngày. Doanh nghiệp X đóng tại một xã ven biển đã chủ động ký kết hợp đồng thương mại độc quyền phân phối nông sản hữu cơ với đối tác tại quốc gia láng giềng trong khuôn khổ hiệp định thương mại tự do (FTA) song phương. Nhằm đa dạng hóa nguồn tài chính, doanh nghiệp này còn trích một phần thặng dư để mua lượng lớn trái phiếu quốc tế của các tổ chức tài chính toàn cầu có định chế chung độc lập. Đồng thời, chuỗi dịch vụ du lịch quốc tế của doanh nghiệp thu hút hàng vạn lượt du khách nước ngoài đến trải nghiệm, tạo nguồn thu ngoại tệ lớn bổ sung vào dự trữ quốc gia.", items: [
+        { k: "a", t: "Hiệp định thương mại tự do (FTA) được ký kết và thực thi giữa hai thực thể kinh tế cụ thể là biểu hiện của hình thức hội nhập song phương.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Việc Doanh nghiệp X tiến hành mua lượng lớn các loại trái phiếu quốc tế để kiếm lợi tức thuộc hình thức hoạt động đầu tư trực tiếp nước ngoài.", ans: false, ex: "Việc mua các tài sản tài chính như trái phiếu, cổ phiếu để thu lợi tức thuần túy là đầu tư gián tiếp nước ngoài (FII)." },
+        { k: "c", t: "Tham gia các tổ chức kinh tế vĩ mô toàn cầu như WTO hay IMF là hình thức hội nhập toàn cầu, kết nối nền kinh tế với hệ thống thế giới.", ans: true, ex: "Đúng" },
+        { k: "d", t: "Hoạt động du lịch quốc tế thu hút du khách nước ngoài tiêu dùng thuộc nhóm hình thức hoạt động dịch vụ thu ngoại tệ trong hội nhập kinh tế.", ans: true, ex: "Đúng" }
+      ]},
+      { n: 5, ctx: "Trong tiến trình đẩy mạnh các chính sách an sinh vĩ mô, Quốc gia A luôn xác định hệ thống bảo hiểm xã hội do Nhà nước tổ chức thực hiện là mạng lưới lưới đỡ an toàn cốt lõi cho lực lượng lao động. Tại một xã ven biển, anh M làm việc theo hợp đồng lao động có thời hạn 2 năm tại nhà máy chế biến thủy sản nên thuộc diện tham gia bảo hiểm xã hội bắt buộc và bảo hiểm thất nghiệp đầy đủ. Vừa qua, do nhà máy gặp sự cố hỏa hỏa hoạn lớn phá hủy toàn bộ nhà xưởng, anh M bị mất việc làm ngoài ý muốn. Trong thời gian tạm thời mất thu nhập, anh M đã nộp hồ sơ và được cơ quan chức năng chi trả trợ cấp thất nghiệp hàng tháng, đồng thời được hỗ trợ học nghề miễn phí để sớm quay lại thị trường lao động, giúp gia đình anh giảm bớt gánh nặng tài chính.", items: [
+        { k: "a", t: "Loại hình bảo hiểm xã hội bắt buộc và bảo hiểm thất nghiệp mà anh M tham gia do các công ty bảo hiểm tư nhân quản lý vì mục tiêu sinh lời.", ans: false, ex: "BHXH và BHTN là các loại hình phi lợi nhuận do các cơ quan chức năng Nhà nước quản lý tổ chức, không phải tư nhân sinh lời" },
+        { k: "b", t: "Chế độ trợ cấp thất nghiệp hàng tháng và hỗ trợ học nghề miễn phí giúp anh M duy trì thu nhập, sớm quay lại thị trường lao động.", ans: true, ex: "Đúng" },
+        { k: "c", t: "Chỉ những người lao động làm việc trong cơ quan bộ máy nhà nước mới thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc.", ans: false, ex: "Áp dụng cho cả người lao động có hợp đồng từ đủ 01 tháng trở lên tại mọi thành phần kinh tế xã hội" },
+        { k: "d", t: "Việc quỹ chung chi trả trợ cấp cho anh M khi gặp biến cố mất việc làm phản ánh bản chất chia sẻ rủi ro giữa cộng đồng của bảo hiểm.", ans: true, ex: "Đúng" }
+      ]},
+      { n: 6, ctx: "Doanh nghiệp tư nhân X đóng tại một xã ngoại ô chuyên sản xuất đồ gỗ thủ công mỹ nghệ do anh M làm chủ sở hữu sở hữu hợp pháp. Để bảo vệ tài sản khối lượng lớn của nhà máy, anh M đã chủ động ký hợp đồng mua bảo hiểm thương mại cháy nổ cho toàn bộ hệ thống kho bãi, nhà xưởng và nguyên liệu vật liệu đầu vào với mức phí nộp trước định kỳ. Tuy nhiên, trong đợt kiểm tra liên ngành của chính quyền tỉnh, doanh nghiệp X bị phát hiện vi phạm nghiêm trọng khi trốn tránh việc thực hiện trách nhiệm nghĩa vụ đóng bảo hiểm xã hội bắt buộc và bảo hiểm y tế cho nhóm công nhân làm việc theo hợp đồng lao động thời hạn 6 tháng, đồng thời kê khai thiếu hụt doanh thu thực tế để giảm tiền thuế nộp ngân sách.", items: [
+        { k: "a", t: "Gói bảo hiểm cháy nổ nhà xưởng và nguyên liệu vật liệu đầu vào mà doanh nghiệp X tham gia thuộc nhóm bảo hiểm tài sản thương mại.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Đối với bảo hiểm thương mại tài sản, việc bồi thường chi trả tiền bảo hiểm luôn được thực hiện tự động hàng tháng mà không cần sự kiện rủi ro xảy ra.", ans: false, ex: "Việc chi trả bồi bồi thường chỉ phát sinh khi có sự kiện rủi ro khách quan xảy ra thuộc phạm vi bảo hiểm cam kết" },
+        { k: "c", t: "Người lao động làm việc theo hợp đồng lao động từ đủ 01 tháng trở lên thuộc đối tượng bắt buộc tham gia bảo hiểm xã hội theo luật định.", ans: true, ex: "Đúng" },
+        { k: "d", t: "Hành vi trốn đóng bảo hiểm xã hội bắt buộc cho công nhân và kê khai thiếu hụt doanh thu thuế là thực hiện đúng quyền tự chủ kinh doanh của anh M.", ans: false, ex: "Quyền tự do tự chủ kinh doanh không bao hàm hành vi trốn đóng bảo hiểm bắt buộc và gian lận kê khai trốn thuế nhà nước." }
+      ]},
+      { n: 7, ctx: "Hệ thống an sinh xã hội đóng vai trò là mạng lưới an toàn cốt lõi do Nhà nước và xã hội phối hợp giăng ra nhằm bảo vệ quyền lợi chính đáng cho nhân dân trước các rủi ro vĩ mô. Tại một xã ngoại ô, chính quyền xã đã chủ động triển khai Chương trình Giảm nghèo bền vững quy mô lớn từ nguồn ngân sách công cộng phối hợp đóng góp của các lực lượng xã hội. Dự án tập trung tổ chức các lớp đào tạo nghề dệt may miễn phí, hỗ trợ công cụ lao động sản xuất và cung cấp các khoản tín dụng ưu đãi tạo sinh kế ổn định cho các lao động bị mất việc làm. Biện pháp chủ động trao cần câu này đã giúp các hộ nghèo cải thiện năng lực tự bảo vệ, nâng cao thu nhập thực tế, đảm bảo mức sống tối thiểu, góp phần quan trọng vào việc duy trì ổn định trật tự trị an và công bằng xã hội tại địa bàn.", items: [
+        { k: "a", t: "Hệ thống an sinh xã hội là một cấu trúc chính sách đặc quyền, chỉ do cơ quan Nhà nước độc lập thực hiện mà không cần sự tham gia của lực lượng xã hội khác.", ans: false, ex: "ASXH huy động tổng thể nguồn lực tài chính, can thiệp của Nhà nước phối hợp chặt chẽ với các lực lượng xã hội khác." },
+        { k: "b", t: "Chương trình đào tạo nghề miễn phí và cung cấp tín dụng ưu đãi tạo sinh kế ổn định phản ánh hình thức thực hiện của chính sách việc làm, thu nhập và giảm nghèo.", ans: true, ex: "Đúng" },
+        { k: "c", t: "Mục tiêu cốt lõi của chính sách việc làm và giảm nghèo là hỗ trợ trực tiếp tiền mặt vô điều kiện trọn đời để hộ nghèo không cần tham gia thị trường lao động.", ans: false, ex: "Mục tiêu là hỗ trợ công cụ, kỹ năng để đối tượng tự chủ lao động, chủ động vươn lên thoát nghèo một cách bền vững." },
+        { k: "d", t: "Việc triển khai hiệu quả các biện pháp hỗ trợ sinh kế giúp nâng cao năng lực tự bảo vệ của người dân, tạo động lực ổn định và thúc đẩy công bằng xã hội.", ans: true, ex: "Đúng" }
+      ]},
+      { n: 8, ctx: "Trong cấu trúc tổng thể của hệ thống an sinh xã hội nước ta, các chính sách được thiết kế một cách khoa học để bảo vệ toàn diện cho các nhóm đối tượng khác nhau trên cơ sở điều kiện thực tế. Tại một xã ven biển, chị N làm việc theo hợp đồng lao động chính thức tại công ty thủy sản nên tham gia đóng bảo hiểm xã hội bắt buộc đầy đủ để hưởng trợ cấp thai sản khi nghỉ sinh con và chế độ hưu trí dài hạn khi về già. Ngược lại, tại cùng địa bàn bản làng, bà V là người cao tuổi neo đơn không có nguồn sống, sống cô đơn một mình và cháu M là trẻ em mồ côi cả cha lẫn mẹ không có khả năng tự lao động kiếm sống. Hàng tháng, bà V và cháu M được nhận khoản trợ cấp tiền mặt cố định từ nguồn ngân sách nhà nước, đồng thời được cấp thẻ bảo hiểm y tế miễn phí để trang trải cuộc sống tối thiểu.", items: [
+        { k: "a", t: "Chế độ trợ cấp thai sản khi nghỉ sinh con và lương hưu dài hạn khi về già của chị N là hình thức thụ hưởng thuộc chính sách bảo hiểm xã hội.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Khoản trợ cấp tiền mặt hàng tháng trích từ nguồn ngân sách để nuôi dưỡng bà V và cháu M phản ánh chính sách việc làm, thu nhập và giảm nghèo đói.", ans: false, ex: "Hỗ trợ tiền mặt trực tiếp thường xuyên lo cuộc sống tối thiểu cho người tàn tật, già neo đơn thuộc chính sách trợ giúp xã hội" },
+        { k: "c", t: "Điểm khác biệt mấu chốt để tránh nhầm lẫn là chính sách bảo hiểm xã hội vận hành theo nguyên tắc đóng hưởng, còn chính sách trợ giúp xã hội cứu trợ trực tiếp không cần đóng phí trước.", ans: true, ex: "Đúng" },
+        { k: "d", t: "Bà V và cháu M được phân loại chính xác vào nhóm đối tượng yếu thế, dễ bị tổn thương, thuộc phạm vi bảo vệ trọng tâm của chính sách trợ giúp xã hội.", ans: true, ex: "Đúng" }
+      ]},
+      { n: 9, ctx: "Đảm bảo quyền tiếp cận các dịch vụ xã hội cơ bản thiết yếu cho toàn bộ người dân, đặc biệt ưu tiên vùng sâu vùng xa và các đối tượng yếu thế là trách nhiệm nhân văn tối cao của Nhà nước. Chính quyền một xã vùng cao biên giới đã tập trung phân bổ nguồn lực công cộng để mở rộng mạng lưới y tế cơ sở công cộng, thực hiện chương trình tiêm chủng mở rộng miễn phí cho trẻ em và áp dụng chính sách miễn giảm học phí phổ thông để đảm bảo mọi học sinh đều được đến trường học chữ. Đồng thời, xã phối hợp với doanh nghiệp xây dựng hệ thống giếng khoan cấp nước sạch sinh hoạt tập trung và nâng cấp hạ tầng phủ sóng phát thanh truyền hình, đảm bảo công dân tiếp cận tốt nguồn thông tin chính thống cần thiết hằng ngày.", items: [
+        { k: "a", t: "Các dịch vụ công về giáo dục phổ thông, y tế cơ sở và nước sạch sinh hoạt được phân loại chính xác vào nhóm chính sách dịch vụ xã hội cơ bản.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Chính sách miễn giảm học phí và xây dựng trường học vùng cao nhằm mục đích tạo cơ hội công bằng cho toàn dân trong tiếp cận dịch vụ giáo dục cơ bản.", ans: true, ex: "Đúng" },
+        { k: "c", t: "Việc triển khai tiêm chủng mở rộng và cung cấp nước sạch sinh hoạt là hình thức thực hiện của chính sách trợ giúp xã hội khẩn cấp bằng tiền mặt.", ans: false, ex: "Tiêm chủng mở rộng và cung cấp nước sạch thuộc dịch vụ xã hội cơ bản về y tế và môi trường, không phải trợ giúp tiền mặt" },
+        { k: "d", t: "Đảm bảo quyền tiếp cận thông tin chính thống thiết yếu thông qua phủ sóng truyền hình phát thanh giúp cải thiện chất lượng sống và nâng cao dân trí xã hội.", ans: true, ex: "Đúng" }
+      ]},
+      { n: 10, ctx: "Hệ thống an sinh xã hội không phải là một khoản chi tiêu tiêu dùng lãng phí gây gánh nặng gánh nặng ngân sách mà đóng vai trò là động lực mạnh mẽ thúc đẩy sự phát triển bền vững của quốc gia. Thông qua việc thiết lập \"mạng lưới an toàn\" đồng bộ gồm bảo hiểm, cứu trợ và phúc lợi công cộng công bằng, Nhà nước giúp thu hẹp đáng kể khoảng cách phân hóa giàu nghèo, thực hiện truyền thống nhân ái đoàn kết. Khi người dân được giải tỏa tâm lý lo âu trước các rủi ro biến cố bất ngờ về sức khỏe, thu nhập hay tuổi già, họ sẽ yên tâm hơn, giảm bớt các mâu thuẫn xung đột, từ đó tự tin hăng hái tham gia lao động sản xuất, đổi mới sáng tạo, nâng cao thể lực và trí lực của lực lượng lao động để thúc đẩy tăng trưởng vĩ mô.", items: [
+        { k: "a", t: "Hệ thống an sinh xã hội thể hiện truyền thống đạo lý \"lá lành đùm lá rách\", phát huy tinh thần đoàn kết nhân ái đùm bọc người yếu thế.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Vai trò đảm bảo công bằng xã hội của an sinh được thể hiện qua việc thu hẹp khoảng cách giàu nghèo, tạo cơ hội cho nhóm đối tượng dễ bị tổn thương.", ans: true, ex: "Đúng" },
+        { k: "c", t: "Duy trì ổn định xã hội là việc an sinh giúp người dân an tâm trước rủi ro, giảm thiểu các bất mãn xã hội, từ đó giữ vững trật tự an toàn kỷ cương.", ans: true, ex: "Đúng" },
+        { k: "d", t: "An sinh xã hội làm giảm chất lượng nguồn nhân lực của đất nước vì khiến người lao động có tâm lý thụ động, lười biếng, chỉ chờ đợi sự hỗ trợ của Nhà nước.", ans: false, ex: "ASXH bảo vệ sức khỏe trí lực, giúp người dân yên tâm tự tin đầu tư sản xuất sáng tạo, nâng cao chất lượng lao động thúc đẩy vĩ mô)." }
+      ]},
+      { n: 11, ctx: "Thiết lập một kế hoạch kinh doanh bài bản được coi là la bàn dẫn đường giúp các chủ thể kinh doanh làm chủ hành trình khởi nghiệp của mình. Tại một xã ngoại ô, chị K đã xây dựng văn bản kế hoạch hoàn chỉnh cho dự án tiệm bánh ngọt. Tài liệu tổng hợp này mô tả chi tiết hạt nhân ban đầu là các loại bánh làm từ nông sản hữu cơ, xác định rõ các nguồn lực nhân sự, tài chính cần thiết và lộ trình triển khai cụ thể. Biện pháp chủ động nghiên cứu thực tế này giúp chị K có một định hướng rõ ràng, nắm bắt chính xác tình hình thị trường tỉnh để đưa ra các quyết định tiêu dùng, đầu tư đúng đắn, lường trước các cơ hội và thách thức nhằm đảm bảo thực hiện được các kết quả kỳ vọng.", items: [
+        { k: "a", t: "Kế hoạch kinh doanh do chị K xây dựng là một tài liệu tổng hợp phác thảo chi tiết về ý tưởng, mục tiêu, cách thức thực hiện và nguồn lực cần thiết.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Lợi ích \"Định hướng rõ ràng\" của việc lập kế hoạch kinh doanh giúp chị K lường trước các cơ hội và thách thức lâu dài trong tương lai.", ans: false, ex: "Lường trước cơ hội, thách thức lâu dài phản ánh lợi ích \"Tầm nhìn dài hạn\"; Định hướng rõ ràng giúp đưa ra hướng đi cụ thể" },
+        { k: "c", t: "Mô tả chi tiết về dòng sản phẩm bánh ngọt làm từ nông sản hữu cơ và giá trị dinh dưỡng mang lại cho khách hàng thuộc nội dung Mục tiêu kinh doanh.", ans: false, ex: "Mô tả đặc điểm sản phẩm và giá trị lợi ích mang lại cho khách hàng thuộc nội dung Ý tưởng kinh doanh, không phải mục tiêu." },
+        { k: "d", t: "Bản kế hoạch kinh doanh đóng vai trò như một \"bản vẽ chi tiết\" giúp người khởi nghiệp chủ động quản trị dòng tiền và hạn chế tính cảm tính khi vận hành.", ans: true, ex: "Đúng" }
+      ]},
+      { n: 12, ctx: "Xây dựng kế hoạch kinh doanh không chỉ đòi hỏi tính đầy đủ về cấu trúc văn bản mà phải tuân thủ nghiêm ngặt theo một quy trình hành động có thứ tự logic. Tại một đặc khu kinh tế, anh N bắt đầu hành trình khởi nghiệp với dự án sản xuất đồ da tái chế. Sau khi hoàn thành khâu hình thành ý tưởng ở bước khởi đầu, anh N tiến ngay sang bước tiếp theo để xác đặt mục tiêu kinh doanh cụ thể. Anh thiết lập chỉ tiêu đạt doanh thu năm mươi triệu đồng trong tháng đầu tiên vận hành. Chỉ số định lượng này được tính toán dựa trên nội lực nguồn vốn sẵn có và thời hạn thực hiện rõ ràng, đảm bảo tuân thủ đúng các tiêu chuẩn khoa học của nguyên tắc SMART để làm thước đo chính xác cho hiệu quả vận hành về sau.", items: [
+        { k: "a", t: "Trình tự các bước lập kế hoạch kinh doanh là quy trình hành động cụ thể có thứ tự nghiêm ngặt, bước trước là tiền đề cho bước sau.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Hoạt động anh N đặt chỉ tiêu doanh thu năm mươi triệu đồng trong tháng đầu tiên vận hành phản ánh nội dung của Bước 1 trong quy trình.", ans: false, ex: "Đặt chỉ tiêu doanh thu cụ thể phản ánh hành động của Bước 2 (Xác định mục tiêu), Bước 1 chỉ phụ trách phần Ý tưởng" },
+        { k: "c", t: "Theo nguyên tắc SMART trong đặt mục tiêu, con số năm mươi triệu đồng phản ánh tiêu chí đo lường được, và tháng đầu tiên phản ánh tiêu chí có thời hạn.", ans: true, ex: "Đúng" },
+        { k: "d", t: "Quy trình lập kế hoạch kinh doanh cho phép chủ thể tự ý bỏ qua bước phân tích các điều kiện thực tế mà vẫn xây dựng được chiến lược khả thi.", ans: false, ex: "Phân tích điều kiện thực tế (Bước 3) là bắt buộc để kiểm chứng tính khả thi của mục tiêu trước khi lập chiến lược hành động" }
+      ]},
+      { n: 13, ctx: "Hiểu đúng và phân biệt triệt để giữa \"Nội dung cơ bản\" và \"Các bước lập kế hoạch\" là kỹ năng nền tảng giúp người làm kinh doanh quản trị tốt hồ sơ dự án của mình. Văn bản kế hoạch của một hợp tác xã nông sản sạch tại xã vùng cao được trình bày theo các đề mục tĩnh tổng quát như \"Ý tưởng sản phẩm\", \"Đánh giá nguy cơ biến động giá\". Ban quản trị sử dụng hệ thống danh từ chỉ khái niệm để cung cấp cái nhìn tổng quan tổng quan cho các đối tác vĩ mô. Ngược lại, khi muốn hoàn thiện tài liệu này, người lập kế hoạch phải triển khai một chuỗi các động từ hành động thực tế từ khâu xác định, phân tích thực địa bối cảnh thị trường tỉnh cho đến bước cuối cùng là chuẩn bị phương án dự phòng bảo vệ doanh nghiệp.", items: [
+        { k: "a", t: "Các từ khóa mang bản chất danh từ chỉ phần hoặc khái niệm như ý tưởng, chiến lược, rủi ro là dấu hiệu nhận diện Các bước lập kế hoạch kinh doanh.", ans: false, ex: "Từ khóa danh từ chỉ phần/khái niệm (ý tưởng, chiến lược) dùng để nhận diện cấu trúc tĩnh của khía cạnh \"Nội dung cơ bản\"" },
+        { k: "b", t: "Mục đích của khía cạnh \"Nội dung cơ bản\" là cung cấp một cái nhìn tổng quan về những yếu tố thiết yếu bắt buộc phải có trong bản kế hoạch.", ans: true, ex: "Đúng" },
+        { k: "c", t: "Hoạt động người lập kế hoạch sử dụng các động từ hành động như xác định, phân tích, đánh giá phản ánh đặc trưng của Các bước lập kế hoạch.", ans: true, ex: "Đúng" },
+        { k: "d", t: "Tính chất của khía cạnh \"Các bước lập kế hoạch kinh doanh\" là mang tính khái quát, tổng quát và không nhấn mạnh đến thứ tự thực hiện hành động.", ans: false, ex: "Tính chất khái quát, tổng quát, không thứ tự thuộc về khía cạnh Nội dung; khía cạnh Các bước bắt buộc có thứ tự nghiêm ngặt)." }
+      ]},
+      { n: 14, ctx: "Nghiên cứu thực tế môi trường xung quanh là bước đệm tối quan trọng quyết định tính khả thi của một dự án khởi nghiệp trước khi rót vốn đầu tư. Tại một xã ven biển, chị L triển khai Bước 3 trong quy trình lập kế hoạch cho cửa hàng dịch vụ du lịch sinh thái. Chị áp dụng công cụ ma trận SWOT để tiến hành kiểm kê và đánh giá toàn diện các yếu tố tác động. Về nội lực bên trong, chị rà soát nguồn tài chính tự có và năng lực quản lý của bản thân để chỉ ra điểm mạnh, điểm yếu. Về bối cảnh bên ngoài, chị thu thập số liệu về sở thích của khách du lịch tỉnh và sức mạnh của hai công ty đối thủ cạnh tranh lớn trên địa bàn để nhận diện rõ ràng các cơ hội và thách thức.", items: [
+        { k: "a", t: "Hoạt động chị L áp dụng công cụ SWOT để đánh giá năng lực tài chính và bối cảnh thị trường được thực hiện ở Bước 3 của quy trình lập kế hoạch.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Năng lực quản lý của bản thân và nguồn vốn tài chính tự có của cửa hàng được phân loại chính xác vào nhóm các yếu tố tác động bên ngoài.", ans: false, ex: "Tài chính, nhân sự, năng lực điều hành là những nguồn lực nội tại bên trong, không phải yếu tố tác động bên ngoài" },
+        { k: "c", t: "Khảo sát sở thích của khách du lịch và mức độ cạnh tranh của hai công ty đối thủ lớn trên địa bàn tỉnh phản ánh việc phân tích các yếu tố bên ngoài.", ans: true, ex: "Đúng" },
+        { k: "d", t: "Bản chất của bước phân tích các điều kiện thực hiện ý tưởng kinh doanh là nhằm trả lời cho câu hỏi hành động: \"Tôi sẽ hành động như thế nào?\".", ans: false, ex: "Bản chất bước phân tích điều kiện (Bước 3) trả lời câu hỏi: \"Môi trường xung quanh ủng hộ tôi không?\"; Bước 4 mới trả lời cách hành động" }
+      ]},
+      { n: 15, ctx: "Trong xu thế kinh tế hội nhập hiện đại, việc thực hiện trách nhiệm xã hội của doanh nghiệp không còn là hoạt động bổ trợ mang tính hình thức mà đóng vai trò như một chiến lược sống còn quyết định đến sự tồn tại bền vững của tổ chức. Tại một đặc khu kinh tế, công ty nước giải khát do anh T làm giám đốc đã chủ động lồng ghép các mục tiêu xã hội vào quy trình vận hành sản xuất của mình. Việc làm cụ thể này mang lại nhiều ảnh hưởng tích cực cho môi trường và người tiêu dùng. Kết quả thực tiễn cho thấy, việc nghiêm túc thực hiện trách nhiệm xã hội đã giúp công ty xây dựng được hình ảnh thương hiệu tích cực, tạo dựng niềm tin sâu sắc đối với công chúng và nâng cao đáng kể lợi thế cạnh tranh của mình trên thị trường tiêu dùng tỉnh.", items: [
+        { k: "a", t: "Trách nhiệm xã hội của doanh nghiệp bao hàm toàn bộ các chính sách thể hiện trách nhiệm bắt buộc và tự nguyện của doanh nghiệp đối với xã hội.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Việc tạo dựng hình ảnh thương hiệu tích cực và nâng cao niềm tin đối với công chúng là giá trị ý nghĩa của trách nhiệm xã hội đối với bản thân doanh nghiệp.", ans: true, ex: "Đúng" },
+        { k: "c", t: "Doanh nghiệp của anh T triển khai các chính sách an sinh nhằm mục tiêu tối thượng là giúp Nhà nước tăng nguồn thu từ các loại thuế gián thu.", ans: false, ex: "Mục tiêu tối thượng của an sinh và CSR là nâng cao chất lượng cuộc sống con người và công bằng xã hội, không phải tăng thu cho ngân sách." },
+        { k: "d", t: "Thực hiện tốt trách nhiệm xã hội là rào cản kinh tế kìm hãm năng lực đổi mới, làm giảm sụt lợi thế cạnh tranh vĩ mô của cơ sở sản xuất.", ans: false, ex: "Thực hiện tốt CSR là công cụ chiến lược làm tăng uy tín thương hiệu và gia tăng mạnh mẽ lợi thế cạnh tranh của doanh nghiệp." }
+      ]},
+      { n: 16, ctx: "Thực hiện đồng bộ và chuẩn xác các hình thức trách nhiệm xã hội theo mô hình kim tự tháp là yêu cầu trọng tâm đặt ra cho các nhà quản trị doanh nghiệp hiện nay. Tại một xã ngoại ô, cơ sở chế biến thực phẩm sạch do anh M làm chủ luôn tuân thủ nghiêm túc các nghĩa vụ vĩ mô. Ở tầng cơ bản nhất, cơ sở đầu tư đổi mới công nghệ nâng cao năng suất để làm ăn hiệu quả, tạo thặng dư lợi nhuận ổn định nhằm duy trì sự tồn tại. Ở tầng bắt buộc, cơ sở chấp hành nghiêm chỉnh luật pháp về thuế thông qua việc kê khai trung thực, nộp thuế đầy đủ và đúng hạn vào ngân sách, đồng thời đảm bảo chất lượng hàng hóa an toàn, không kinh doanh hàng giả để bảo vệ người tiêu dùng.", items: [
+        { k: "a", t: "Trách nhiệm kinh tế là trách nhiệm nền tảng, doanh nghiệp chỉ có thể thực hiện các trách nhiệm khác khi duy trì hoạt động ổn định và có lợi nhuận.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Việc cơ sở của anh M đầu tư máy móc hiện đại nâng cao năng suất để tạo ra công ăn việc làm với thù lao xứng đáng thuộc hình thức trách nhiệm pháp lý.", ans: false, ex: "Đạt năng suất hiệu quả sản xuất, tạo việc làm và trả thù lao thỏa đáng cho công nhân thuộc nội dung Trách nhiệm kinh tế." },
+        { k: "c", t: "Nghĩa vụ chấp hành pháp luật về thuế thông qua hành vi kê khai trung thực và nộp thuế đúng hạn vào ngân sách là trách nhiệm bắt buộc, không tự nguyện.", ans: true, ex: "Đúng" },
+        { k: "d", t: "Đảm bảo sản phẩm an toàn, chất lượng và tuyệt đối không kinh doanh hàng giả, hàng kém chất lượng ra xã hội phản ánh nội dung của trách nhiệm pháp lý.", ans: true, ex: "Đúng" }
+      ]},
+      { n: 17, ctx: "Phân biệt rõ ràng bản chất và tiêu chí nhận diện giữa trách nhiệm đạo đức và trách nhiệm nhân văn giúp doanh nghiệp định hình đúng các chương trình hành động vì cộng đồng của mình. Ban điều hành một công ty dệt may đóng tại đặc khu kinh tế đang hoàn thiện chính sách trách nhiệm xã hội. Đối với các đối tượng liên quan trực tiếp đến hoạt động kinh doanh mảng nhân sự nội bộ, công ty cam kết thực hiện đạo đức kinh doanh, đối xử công bằng, tôn trọng với nhân viên, không gây áp lực hay bóc lột sức lao động. Đối với cộng đồng xã hội bên ngoài, công ty tự nguyện đứng ra trích lập quỹ tài chính tài trợ học bổng cho học sinh nghèo hiếu học và tổ chức các chương trình tình nguyện hỗ trợ đồng bào vùng gặp thiên tai bão lũ.", items: [
+        { k: "a", t: "Trách nhiệm đạo đức bao gồm những hành động không bị pháp luật ràng buộc trực tiếp nhưng doanh nghiệp nên làm để thể hiện sự tử tế và văn minh.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Việc công ty dệt may thực hiện đối xử công bằng, khách quan và tôn trọng quyền lợi chính đáng của người lao động phản ánh hình thức trách nhiệm nhân văn.", ans: false, ex: "Đối xử công bằng, khách quan và tôn trọng người lao động là biểu hiện của Trách nhiệm đạo đức, không phải trách nhiệm nhân văn." },
+        { k: "c", t: "Các hoạt động thiện nguyện hướng tới giúp đỡ người có hoàn cảnh khó khăn hoặc hỗ trợ đồng bào vùng thiên tai mang tính chất trách nhiệm nhân văn.", ans: true, ex: "Đúng" },
+        { k: "d", t: "Tầng trách nhiệm nhân văn thể hiện mức độ cao nhất, phản ánh vai trò cốt lõi của một doanh nghiệp như một \"công dân tốt\" trong đời sống xã hội.", ans: true, ex: "Đúng" }
+      ]},
+      { n: 18, ctx: "Khi thực hiện nhiệm vụ quản lý và điều hành các tổ chức kinh tế, mỗi công dân với tư cách là chủ doanh nghiệp hoặc nhà quản lý phải gánh vác những trách nhiệm xã hội cao cả. Tại một xã vùng cao, chị K là giám đốc nhà máy sản xuất vật liệu xây dựng luôn kiên định với tư duy phát triển xanh. Chị chủ động chỉ đạo bộ phận kỹ thuật vận hành hệ thống lọc thải khép kín nhằm bảo vệ môi trường, không xả thải chưa qua xử lý ra tự nhiên. Về nhân sự, chị chú trọng bảo đảm quyền lợi chính đáng của cán bộ công nhân viên thông qua môi trường làm việc an toàn. Về thị trường, chị cùng tập thể ban lãnh đạo cam kết duy trì chất lượng sản phẩm để bảo vệ niềm tin của người tiêu dùng và kết hợp hài hòa lợi ích kinh tế.", items: [
+        { k: "a", t: "Tuân thủ quy định của pháp luật về bảo vệ môi trường và nghĩa vụ thuế là trách nhiệm pháp lý bắt buộc của công dân khi điều hành doanh nghiệp.", ans: true, ex: "Đúng" },
+        { k: "b", t: "Việc chị K chỉ đạo xây dựng môi trường làm việc thân thiện, an toàn là cách bảo đảm các quyền và lợi ích chính đáng của cán bộ công nhân viên.", ans: true, ex: "Đúng" },
+        { k: "c", t: "Duy trì chất lượng sản phẩm của doanh nghiệp nhằm bảo vệ quyền lợi và niềm tin của người tiêu dùng phản ánh khía cạnh từ thiện xã hội.", ans: false, ex: "Duy trì chất lượng sản phẩm để bảo vệ quyền lợi và niềm tin người tiêu dùng thuộc trách nhiệm kinh tế và đạo đức, không phải từ thiện." },
+        { k: "d", t: "Người điều hành có trách nhiệm cùng tập thể ban lãnh đạo xây dựng chính sách, kế hoạch và thực hiện trách nhiệm với cộng đồng phù hợp với khả năng.", ans: true, ex: "Đúng" }
+      ]}
+    ];
+
+    const form = document.getElementById("quizForm");
+    const summaryBox = document.getElementById("summaryBox");
+    const statusText = document.getElementById("statusText");
+    const submitBtn = document.getElementById("submitBtn");
+    const historyBox = document.getElementById("historyBox");
+    let currentFilter = "all";
+    let submitted = false;
+
+    function renderQuiz() {
+      submitted = false;
+      submitBtn.disabled = false;
+      summaryBox.textContent = "";
+      statusText.textContent = "";
+      form.innerHTML = "";
+
+      if (currentFilter === "all" || currentFilter === "mcq") {
+        const h1 = document.createElement("h2");
+        h1.className = "section-head";
+        h1.textContent = "PHẦN 1: TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN (126 câu)";
+        form.appendChild(h1);
+
+        MCQ_QUESTIONS.forEach((item) => {
+          if (MCQ_CONTEXTS[item.n]) {
+            const box = document.createElement("div");
+            box.className = "context-box";
+            box.textContent = MCQ_CONTEXTS[item.n];
+            form.appendChild(box);
+          }
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="q-title">Câu ${item.n}. ${item.q} <span class="badge">MCQ</span></div>
+            ${item.opts.map((opt, idx) => `
+              <label class="opt" id="mcq-lbl-${item.n}-${idx}">
+                <input type="radio" name="mcq_${item.n}" value="${idx}" />
+                ${["A", "B", "C", "D"][idx]}. ${opt}
+              </label>
+            `).join("")}
+          `;
+          form.appendChild(card);
+        });
+      }
+
+      if (currentFilter === "all" || currentFilter === "tf") {
+        const h2 = document.createElement("h2");
+        h2.className = "section-head";
+        h2.textContent = "PHẦN 2: TRẮC NGHIỆM ĐÚNG/SAI (18 câu)";
+        form.appendChild(h2);
+
+        TF_QUESTIONS.forEach((q) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="q-title">Câu ${q.n}. ${q.ctx} <span class="badge">Đúng/Sai</span></div>
+            ${q.items.map((it) => `
+              <div class="tf-row" id="tf-row-${q.n}-${it.k}">
+                <div class="tf-text"><strong>${it.k})</strong> ${it.t}</div>
+                <div class="tf-choices">
+                  <label><input type="radio" name="tf_${q.n}_${it.k}" value="true" /> Đúng</label>
+                  <label><input type="radio" name="tf_${q.n}_${it.k}" value="false" /> Sai</label>
+                </div>
+              </div>
+              <div class="explain" id="tf-ex-${q.n}-${it.k}">${it.ans ? "Đáp án: Đúng" : "Đáp án: Sai"} — ${it.ex}</div>
+            `).join("")}
+          `;
+          form.appendChild(card);
+        });
+      }
+    }
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+      catch { return []; }
+    }
+
+    function saveHistory(entry) {
+      const list = getHistory();
+      list.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      if (!list.length) {
+        historyBox.innerHTML = `<p style="color:#6b7280;font-style:italic;">Chưa có lần làm bài nào.</p>`;
+        return;
+      }
+      historyBox.innerHTML = `
+        <table>
+          <thead><tr><th>Lần</th><th>Họ tên</th><th>Thời gian</th><th>MCQ</th><th>Đúng/Sai</th><th>Điểm</th></tr></thead>
+          <tbody>
+            ${list.map((r, i) => `
+              <tr>
+                <td>#${list.length - i}</td>
+                <td>${r.name}</td>
+                <td>${r.time}</td>
+                <td>${r.mcqCorrect}/${r.mcqTotal}</td>
+                <td>${r.tfCorrect}/${r.tfTotal}</td>
+                <td><strong>${r.score10}</strong></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    submitBtn.addEventListener("click", async () => {
+      if (submitted) return;
+      const name = document.getElementById("studentName").value.trim();
+      if (!name) {
+        alert("Nhập Họ và tên trước khi nộp bài nhé!");
+        return;
+      }
+      submitted = true;
+      submitBtn.disabled = true;
+
+      let mcqCorrect = 0;
+      MCQ_QUESTIONS.forEach((item) => {
+        const sel = document.querySelector(`input[name="mcq_${item.n}"]:checked`);
+        const userAns = sel ? Number(sel.value) : -1;
+        document.querySelectorAll(`input[name="mcq_${item.n}"]`).forEach((el) => (el.disabled = true));
+        item.opts.forEach((_, idx) => {
+          const lbl = document.getElementById(`mcq-lbl-${item.n}-${idx}`);
+          if (!lbl) return;
+          if (idx === item.ans) lbl.classList.add("correct");
+          if (userAns === idx && idx !== item.ans) lbl.classList.add("wrong");
+        });
+        if (userAns === item.ans) mcqCorrect++;
+      });
+
+      let tfCorrect = 0;
+      let tfTotal = 0;
+      TF_QUESTIONS.forEach((q) => {
+        q.items.forEach((it) => {
+          tfTotal++;
+          const sel = document.querySelector(`input[name="tf_${q.n}_${it.k}"]:checked`);
+          const userVal = sel ? sel.value === "true" : null;
+          document.querySelectorAll(`input[name="tf_${q.n}_${it.k}"]`).forEach((el) => (el.disabled = true));
+          const row = document.getElementById(`tf-row-${q.n}-${it.k}`);
+          const ex = document.getElementById(`tf-ex-${q.n}-${it.k}`);
+          if (row) {
+            if (userVal === it.ans) {
+              row.classList.add("correct");
+              tfCorrect++;
+            } else {
+              row.classList.add("wrong");
+            }
+          }
+          if (ex) ex.classList.add("show");
+        });
+      });
+
+      const totalUnits = MCQ_QUESTIONS.length + tfTotal;
+      const score10 = (((mcqCorrect + tfCorrect) / totalUnits) * 10).toFixed(2);
+      summaryBox.textContent = `MCQ: ${mcqCorrect}/${MCQ_QUESTIONS.length} • Đúng/Sai: ${tfCorrect}/${tfTotal} • Điểm: ${score10}/10`;
+
+      const entry = {
+        name,
+        time: new Date().toLocaleString("vi-VN"),
+        mcqCorrect,
+        mcqTotal: MCQ_QUESTIONS.length,
+        tfCorrect,
+        tfTotal,
+        score10
+      };
+      saveHistory(entry);
+
+      if (SHEET_URL) {
+        statusText.textContent = "Đang gửi kết quả lên Google Sheets...";
+        try {
+          await fetch(SHEET_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(entry)
+          });
+          statusText.textContent = "Đã lưu kết quả online!";
+        } catch {
+          statusText.textContent = "Chưa gửi được online (kiểm tra lại URL Apps Script).";
+        }
+      } else {
+        statusText.textContent = "Đã lưu lịch sử trên máy (chưa gắn URL Google Sheets).";
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", renderQuiz);
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderHistory();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderQuiz();
+      });
+    });
+
+    renderQuiz();
+    renderHistory();
+  </script>
+</body>
+</html>
+```[cite: 5]
+
+### Cách cập nhật nhanh lên repo `KTPL`
+1. Vào file `index.html` trong repo `KTPL` → bấm biểu tượng cây bút (**Edit this file**).
+2. Chọn tất cả (`Ctrl + A`) → dán đè code mới (`Ctrl + V`) → **Commit changes...** → **Commit changes**.
+3. Đợi ~1 phút cho Actions build xong rồi mở `[https://uhwgjco11.github.io/KTPL/](https://uhwgjco11.github.io/KTPL/)` bấm `Ctrl + F5`.
